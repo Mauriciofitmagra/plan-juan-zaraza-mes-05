@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitMagra · Dr. Juan Zaraza · Mes 05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080f08;--dark:#0d160d;--card:#111a11;--card2:#162016;
+  --border:rgba(61,154,62,.22);--borderl:rgba(255,255,255,.07);
+  --g:#3d9a3e;--lime:#7ed957;--limd:#5db83f;
+  --lglow:rgba(126,217,87,.13);--lglow2:rgba(126,217,87,.22);
+  --white:#f2f5f2;--muted:#6b7d6b;--muted2:#4a5a4a;
+  --orange:#ff8c42;--red:#ff4757;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'Space Grotesk',system-ui,sans-serif;
+  --r:14px;--rs:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:var(--sans);overflow-x:hidden;font-size:15px;}
+
+/* ── GRAIN TEXTURE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+
+/* ── HEADER ── */
+.hdr{position:sticky;top:0;z-index:300;background:rgba(8,15,8,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:52px;}
+.hdr-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:100%;}
+.logo-txt{font-family:var(--serif);font-size:17px;font-weight:900;color:var(--lime);letter-spacing:-.5px;}
+.logo-txt span{color:var(--white);}
+.hdr-badge{display:flex;align-items:center;gap:5px;background:var(--lglow);border:1px solid var(--border);border-radius:100px;padding:4px 10px;font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--lime);text-transform:uppercase;}
+.hdr-badge i{width:5px;height:5px;border-radius:50%;background:var(--lime);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ── NAV 2-ROW ── */
+.nav-wrap{position:sticky;top:52px;z-index:200;background:rgba(8,15,8,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:600px;margin:0 auto;padding:6px 10px;display:flex;flex-direction:column;gap:5px;}
+.nav-row{display:flex;gap:4px;justify-content:center;}
+.tab-btn{flex:1;max-width:120px;padding:7px 4px;border:none;background:transparent;color:var(--muted);font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.3px;border-radius:6px;cursor:pointer;transition:all .25s;white-space:nowrap;text-align:center;}
+.tab-btn:hover{background:var(--lglow);color:var(--white);}
+.tab-btn.active{background:var(--lglow);border:1px solid var(--border);color:var(--lime);animation:firefly 1.8s infinite;}
+@keyframes firefly{0%,100%{box-shadow:0 0 4px var(--lime),0 0 10px rgba(126,217,87,.4);}50%{box-shadow:0 0 8px var(--lime),0 0 22px rgba(126,217,87,.7),0 0 35px rgba(126,217,87,.3);}}
+
+/* ── BACK TO TOP ── */
+.top-btn{position:fixed;bottom:24px;right:16px;z-index:500;width:46px;height:46px;border-radius:50%;background:var(--lime);color:var(--black);border:none;cursor:pointer;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;animation:topFirefly 1.5s infinite;}
+@media(min-width:620px){.top-btn{right:calc(50% - 300px + 16px);}}
+.top-btn .arr{display:inline-block;animation:arrowBounce .6s infinite alternate;}
+@keyframes topFirefly{0%,100%{box-shadow:0 0 8px var(--lime),0 0 20px rgba(126,217,87,.6),0 0 40px rgba(126,217,87,.3);}50%{box-shadow:0 0 14px var(--lime),0 0 35px rgba(126,217,87,.9),0 0 60px rgba(126,217,87,.5);}}
+@keyframes arrowBounce{from{transform:translateY(2px);}to{transform:translateY(-4px);}}
+@keyframes notePulse{0%,100%{box-shadow:0 0 0 rgba(255,140,0,0);}50%{box-shadow:0 0 16px rgba(255,140,0,.4);}}
+@keyframes teleprompter{0%{transform:translateX(100%);}100%{transform:translateX(-100%);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PANELS ── */
+.panel{display:none;padding:20px 16px 100px;max-width:600px;margin:0 auto;}
+.panel.active{display:block;animation:fadeUp .3s ease;}
+
+/* ── SECTION LABELS ── */
+.eye{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--lime);text-transform:uppercase;display:flex;align-items:center;gap:5px;margin-bottom:8px;}
+.eye::before{content:'●';font-size:7px;}
+.sh{font-family:var(--serif);font-size:clamp(24px,7vw,36px);line-height:1.05;font-weight:900;color:var(--white);margin-bottom:5px;}
+.sh em{color:var(--lime);font-style:italic;}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:18px;}
+
+/* ── CARDS ── */
+.c{background:var(--card);border:1px solid var(--borderl);border-radius:var(--r);padding:18px;margin-bottom:12px;position:relative;z-index:1;}
+.ca{border-color:var(--border);}
+.c-accent{background:linear-gradient(135deg,var(--card),rgba(13,30,13,.9));border-color:var(--border);}
+
+/* ── KPI GRID ── */
+.kpi-g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0;}
+@media(min-width:480px){.kpi-g{grid-template-columns:repeat(4,1fr);}}
+.kpi{background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:14px;text-align:center;}
+.kpi-n{font-family:var(--serif);font-size:28px;font-weight:900;color:var(--lime);line-height:1;}
+.kpi-u{font-size:10px;color:var(--muted);margin-top:2px;}
+.kpi-l{font-size:9px;color:var(--muted2);margin-top:3px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+
+/* ── PROGRESS BAR ── */
+.pb-w{margin-bottom:12px;}
+.pb-ll{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:4px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;}
+.pb-ll span:last-child{color:var(--lime);}
+.pb-t{height:5px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;}
+.pb-f{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--g),var(--lime));width:0;transition:width 1.5s cubic-bezier(.4,0,.2,1);}
+
+/* ── TMB BLOCK ── */
+.tmb-block{background:linear-gradient(135deg,var(--card2),rgba(13,30,13,.9));border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:12px;position:relative;overflow:hidden;z-index:1;}
+.tmb-block::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(126,217,87,.2),transparent 70%);animation:tmb-glow 3s infinite;}
+@keyframes tmb-glow{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+.tmb-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.tmb-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.tmb-val{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--lime);line-height:1;}
+.tmb-factor{display:inline-flex;align-items:center;gap:6px;background:rgba(126,217,87,.1);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--lime);margin-top:6px;}
+
+/* ── RACE ── */
+.race{background:var(--card2);border:1px solid var(--borderl);border-radius:var(--r);padding:18px;margin-bottom:12px;}
+.race-lane{position:relative;height:54px;background:rgba(255,255,255,.04);border-radius:100px;overflow:hidden;border:1px solid var(--borderl);margin:14px 0 8px;}
+.race-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--g),var(--lime));width:0;position:relative;transition:width 2.8s cubic-bezier(.4,0,.2,1);}
+.runner{position:absolute;right:-18px;top:50%;transform:translateY(-50%);font-size:26px;animation:bounce .55s infinite alternate;}
+@keyframes bounce{from{transform:translateY(-65%)}to{transform:translateY(-35%)}}
+.flag{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:20px;}
+.hitos{display:flex;justify-content:space-between;padding:0 2px;}
+.hito{text-align:center;}
+.hito-l{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.hito-v{font-family:var(--serif);font-size:13px;font-weight:900;color:var(--lime);}
+.hito-v.proj{color:rgba(126,217,87,.4);}
+.hito-v.start{color:var(--muted);}
+
+/* ── CHART WRAP ── */
+.chart-wrap{border-radius:var(--r);overflow:hidden;background:var(--card2);border:1px solid var(--borderl);padding:14px 12px 8px;margin-bottom:12px;}
+
+/* ── SWIM ── */
+.swim-wrap{border-radius:var(--r);background:var(--card2);border:1px solid var(--border);padding:16px 12px;margin-bottom:12px;}
+.tab-sel{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;}
+.sw-tab{padding:5px 10px;background:var(--card);border:1px solid var(--borderl);border-radius:5px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.sw-tab.active{background:var(--lglow);border-color:var(--border);color:var(--lime);}
+.legend-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--muted);}
+.leg-dot{width:8px;height:8px;border-radius:50%;}
+
+/* ── COUNTDOWN ── */
+.countdown{background:linear-gradient(135deg,var(--card),rgba(8,20,8,.95));border:1px solid var(--border);border-radius:var(--r);padding:18px;text-align:center;margin-bottom:12px;}
+.cd-title{font-family:var(--serif);font-size:18px;font-weight:900;color:var(--lime);margin-bottom:3px;}
+.cd-date{font-size:9px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;}
+.cd-nums{display:flex;justify-content:center;gap:10px;}
+.cd-unit{text-align:center;}
+.cd-n{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--lime);line-height:1;}
+.cd-l{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+
+/* ── INNER TABS ── */
+.itabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.ibtn{padding:6px 12px;background:var(--card2);border:1px solid var(--borderl);border-radius:5px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.ibtn.active{background:var(--lglow);border-color:var(--border);color:var(--lime);}
+.ipanel{display:none;}
+.ipanel.active{display:block;}
+
+/* ── EXERCISE ROWS ── */
+.ex-r{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.ex-r:last-child{border:none;}
+.ex-n{font-size:13px;font-weight:700;color:var(--white);margin-bottom:2px;}
+.ex-nt{font-size:10px;color:var(--muted);line-height:1.5;}
+.swim-tag{display:inline-block;background:rgba(61,154,62,.15);border:1px solid var(--border);color:var(--lime);font-size:8px;font-weight:700;letter-spacing:1px;padding:1px 5px;border-radius:3px;text-transform:uppercase;margin-left:3px;}
+.ex-meta{text-align:right;}
+.ex-s{font-family:var(--serif);font-size:20px;font-weight:900;color:var(--lime);line-height:1;}
+.ex-rp{font-size:9px;color:var(--muted);margin-top:1px;}
+.rir{display:inline-block;background:rgba(126,217,87,.08);border-radius:3px;padding:1px 5px;font-size:8px;font-weight:700;color:var(--limd);margin-top:3px;}
+.vtog{background:var(--lglow);border:1px solid var(--border);border-radius:4px;padding:3px 8px;color:var(--lime);font-size:9px;font-weight:700;cursor:pointer;margin-top:4px;display:inline-block;text-decoration:none;transition:all .2s;}
+
+/* ── BISERIE BLOCK ── */
+.biserie{background:rgba(126,217,87,.04);border:1px solid rgba(126,217,87,.15);border-radius:var(--r);padding:14px;margin-bottom:10px;}
+.biserie-head{font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--lime);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.biserie-head::before{content:'⚡';font-size:11px;}
+.descanso-activo{background:rgba(255,140,66,.06);border:1px solid rgba(255,140,66,.2);border-radius:var(--rs);padding:10px 12px;margin-top:8px;}
+.da-label{font-size:8px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.da-item{font-size:11px;color:var(--white);padding:2px 0;}
+
+/* ── MEALS ── */
+.meal{border-left:2px solid var(--g);padding-left:12px;margin-bottom:14px;}
+.mn{font-family:var(--serif);font-size:24px;font-weight:900;color:var(--lime);float:left;margin-right:8px;line-height:1;}
+.mt{font-size:12px;font-weight:700;color:var(--white);}
+.mti{font-size:10px;color:var(--muted);}
+.mf{list-style:none;margin-top:7px;clear:left;}
+.mf li{font-size:11px;color:var(--white);padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;gap:6px;align-items:flex-start;line-height:1.5;}
+.mf li:last-child{border:none;}
+.mf li::before{content:'—';color:var(--lime);font-size:9px;margin-top:3px;flex-shrink:0;}
+
+/* ── KCAL BAR ── */
+.kb{background:var(--card2);border:1px solid var(--border);border-radius:var(--rs);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.kb-big{font-family:var(--serif);font-size:28px;font-weight:900;color:var(--lime);line-height:1;}
+.kb-l{font-size:9px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.4px;}
+
+/* ── WATER ── */
+.wrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.wg{width:24px;height:30px;border:1.5px solid var(--g);border-radius:0 0 4px 4px;position:relative;overflow:hidden;cursor:pointer;transition:all .2s;}
+.wgf{position:absolute;bottom:0;left:0;right:0;background:rgba(126,217,87,.35);height:0;transition:height .3s;}
+.wg.on .wgf{height:100%;}
+
+/* ── SUPPS ── */
+.sup{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.sup:last-child{border:none;}
+.sup-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.sup-n{font-size:12px;font-weight:700;color:var(--white);}
+.sup-d{font-size:10px;color:var(--lime);font-weight:600;margin-top:2px;}
+.sup-w{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.55;}
+.sup-wh{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.04);border-radius:3px;padding:1px 6px;font-size:8px;color:var(--muted);margin-top:4px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;}
+.sup-timing{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;}
+.timing-box{background:rgba(126,217,87,.06);border:1px solid rgba(126,217,87,.15);border-radius:6px;padding:8px;}
+.timing-event{font-size:9px;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:.5px;}
+.timing-detail{font-size:10px;color:var(--white);margin-top:3px;}
+
+/* ── MACROS TRACKER ── */
+.macro-day{background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:12px;margin-bottom:8px;}
+.macro-date{font-size:10px;font-weight:700;color:var(--lime);margin-bottom:8px;}
+.macro-inputs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+.macro-inp-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.macro-inp-lbl{font-size:7px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.macro-inp{width:100%;background:var(--card);border:1px solid var(--borderl);border-radius:5px;padding:6px 4px;font-size:11px;font-weight:700;color:var(--lime);text-align:center;outline:none;font-family:var(--mono);}
+.macro-inp:focus{border-color:var(--lime);}
+.macro-summary{background:var(--card);border-radius:var(--rs);padding:10px;margin-top:10px;}
+.macro-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.macro-bar-lbl{font-size:9px;color:var(--muted);min-width:28px;}
+.macro-bar-track{flex:1;height:4px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;}
+.macro-bar-fill{height:100%;border-radius:100px;transition:width .4s;}
+.macro-bar-val{font-size:9px;font-weight:700;min-width:28px;text-align:right;}
+.add-day-btn{width:100%;padding:10px;background:var(--lglow);border:1px dashed var(--border);border-radius:var(--rs);color:var(--lime);font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:6px;}
+.add-day-btn:hover{background:var(--lglow2);}
+.macro-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;}
+.macro-stat{background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:12px;text-align:center;}
+.macro-stat-n{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--lime);}
+.macro-stat-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;}
+.tipo-tag{display:inline-block;padding:2px 6px;border-radius:3px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.tipo-gym{background:rgba(126,217,87,.15);color:var(--lime);}
+.tipo-nat{background:rgba(61,154,62,.15);color:#7ed957;}
+.tipo-rest{background:rgba(255,255,255,.06);color:var(--muted);}
+
+/* ── CALENDAR ── */
+.cal-month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:12px;}
+.cal-day-head{font-size:8px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;}
+.cal-day{background:var(--card2);border:1px solid var(--borderl);border-radius:5px;padding:5px 3px;text-align:center;min-height:42px;}
+.cal-day.empty{background:transparent;border:none;}
+.cal-num{font-size:10px;font-weight:700;color:var(--muted);}
+.cal-label{font-size:7px;font-weight:700;line-height:1.2;margin-top:2px;}
+.cal-day.gym-day{background:rgba(126,217,87,.08);border-color:var(--border);}
+.cal-day.gym-day .cal-num{color:var(--lime);}
+.cal-day.gym-day .cal-label{color:var(--lime);}
+.cal-day.nat-day{background:rgba(61,154,62,.06);border-color:rgba(61,154,62,.2);}
+.cal-day.nat-day .cal-num{color:#5db83f;}
+.cal-day.nat-day .cal-label{color:#5db83f;}
+.cal-day.presencial{background:rgba(255,140,66,.1);border-color:rgba(255,140,66,.3);}
+.cal-day.presencial .cal-num{color:var(--orange);}
+.cal-day.presencial .cal-label{color:var(--orange);}
+.cal-day.rest-day .cal-label{color:var(--muted2);}
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.cal-leg{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--muted);}
+.cal-leg-dot{width:8px;height:8px;border-radius:2px;}
+
+/* ── SESSIONS ── */
+.session-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0;}
+.sess-box{background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:10px;text-align:center;cursor:pointer;transition:all .2s;}
+.sess-box.done{background:var(--lglow);border-color:var(--border);}
+.sess-n{font-family:var(--serif);font-size:20px;font-weight:900;color:var(--muted);}
+.sess-box.done .sess-n{color:var(--lime);}
+.sess-lbl{font-size:8px;color:var(--muted);text-transform:uppercase;}
+
+/* ── NOTE ITEMS ── */
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:12px;margin-bottom:7px;}
+.note-i{font-size:20px;flex-shrink:0;}
+.note-n{font-size:12px;font-weight:700;color:var(--white);}
+.note-d{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.55;}
+.note-f{display:inline-flex;align-items:center;gap:3px;background:var(--lglow);border:1px solid var(--border);border-radius:3px;padding:1px 6px;font-size:8px;color:var(--lime);font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-top:4px;}
+
+/* ── GPT ── */
+.gpt-b{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:var(--r);padding:22px 18px;text-align:center;margin-bottom:12px;}
+.gpt-i{font-size:38px;margin-bottom:8px;}
+.gpt-t{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--lime);margin-bottom:6px;}
+.gpt-d{font-size:11px;color:var(--muted);line-height:1.65;max-width:320px;margin:0 auto 16px;}
+.gpt-btn{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:var(--black);padding:11px 22px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;transition:all .2s;}
+.gpt-btn:hover{background:#9fff6b;}
+.pwa{background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:14px;margin-bottom:8px;}
+.pwa-t{font-size:11px;font-weight:700;margin-bottom:8px;color:var(--white);}
+.pwa-s{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--white);line-height:1.5;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.pwa-s:last-child{border:none;}
+.pwa-n{min-width:18px;height:18px;border-radius:50%;background:rgba(61,154,62,.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--lime);flex-shrink:0;}
+
+/* ── CLOSE MONTH ── */
+.cl-h{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:var(--r);padding:24px 18px;text-align:center;margin-bottom:12px;}
+.cl-t{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--lime);margin-bottom:6px;}
+.cl-d{font-size:11px;color:var(--muted);line-height:1.65;max-width:300px;margin:0 auto 18px;}
+.wt-in{width:140px;background:var(--card);border:2px solid var(--border);border-radius:8px;padding:10px 12px;font-family:var(--serif);font-size:26px;font-weight:900;color:var(--lime);text-align:center;outline:none;transition:border-color .2s;display:block;margin:0 auto 8px;}
+.wt-in:focus{border-color:var(--lime);}
+.send-btn{background:var(--lime);color:var(--black);border:none;padding:10px 22px;border-radius:100px;font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.send-btn:hover{background:#9fff6b;}
+.cele{display:none;padding:16px;}
+.cele-g{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--lime);}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:var(--black);padding:12px 20px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;margin-top:12px;transition:all .2s;}
+.wa-btn:hover{background:#9fff6b;}
+.upload-i{background:var(--card2);border:1.5px dashed var(--border);border-radius:var(--rs);padding:10px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:5px;}
+.upload-i:hover{border-color:var(--lime);}
+.upload-i label{cursor:pointer;font-size:10px;color:var(--muted);}
+.upload-i .ico{font-size:18px;display:block;margin-bottom:3px;}
+.fn{font-size:9px;color:var(--lime);margin-top:2px;display:none;}
+.check-r{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);margin-bottom:5px;cursor:pointer;font-size:11px;color:var(--white);}
+.check-r input{accent-color:var(--lime);}
+
+/* ── ALERT BOX ── */
+.alert-box{background:rgba(255,140,66,.08);border:1px solid rgba(255,140,66,.3);border-radius:var(--rs);padding:12px;margin-bottom:10px;}
+.alert-box.green{background:rgba(126,217,87,.06);border-color:var(--border);}
+.alert-title{font-size:10px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.alert-title.green{color:var(--lime);}
+.alert-text{font-size:11px;color:var(--muted);line-height:1.6;}
+
+/* ── EVIDENCE BLOCK ── */
+.evidence{background:var(--card2);border-left:3px solid var(--lime);border-radius:0 var(--rs) var(--rs) 0;padding:12px 14px;margin-bottom:8px;}
+.ev-ref{font-size:9px;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:.5px;}
+.ev-text{font-size:11px;color:var(--white);line-height:1.6;margin-top:4px;}
+.ev-sub{font-size:10px;color:var(--muted);margin-top:4px;}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:32px 16px;border-top:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:.4px;position:relative;z-index:1;}
+footer strong{color:var(--lime);}
+.f-quote{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--white);margin-top:12px;}
+blockquote{border-left:2px solid var(--g);padding-left:12px;margin:10px 0;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--white);line-height:1.6;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="logo-txt">FIT<span>MAGRA</span></div>
+    <div class="hdr-badge"><i></i> Mes 05 · Activo</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div style="padding:28px 16px 0;max-width:600px;margin:0 auto;border-bottom:1px solid var(--border);position:relative;z-index:1;">
+  <div class="eye">Plan personalizado · diseñado para ti</div>
+  <h1 style="font-family:var(--serif);font-size:clamp(44px,11vw,80px);line-height:.9;font-weight:900;letter-spacing:-2px;margin-bottom:6px">
+    Dr. Juan<br><em style="color:var(--lime);font-style:italic">Zaraza.</em>
+  </h1>
+  <p style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px">Mes 05 · Intensidad + OceanMan · Mayo 2026</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px">
+    <div style="background:var(--card);border:1px solid var(--borderl);border-radius:100px;padding:5px 12px;font-size:10px;font-weight:500;color:var(--muted)">Inicio M1 <strong style="color:var(--lime)">66.0 kg</strong></div>
+    <div style="background:var(--card);border:1px solid var(--borderl);border-radius:100px;padding:5px 12px;font-size:10px;font-weight:500;color:var(--muted)">Hoy <strong style="color:var(--lime)">68.1 kg</strong></div>
+    <div style="background:var(--card);border:1px solid var(--borderl);border-radius:100px;padding:5px 12px;font-size:10px;font-weight:500;color:var(--muted)">Ganado <strong style="color:var(--lime)">+2.1 kg</strong></div>
+    <div style="background:var(--card);border:1px solid var(--borderl);border-radius:100px;padding:5px 12px;font-size:10px;font-weight:500;color:var(--muted)">Meta <strong style="color:var(--lime)">75 kg</strong></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <div class="nav-row">
+      <button class="tab-btn active" onclick="T('resumen')" data-t="resumen">📊 Resumen</button>
+      <button class="tab-btn" onclick="T('entrenamiento')" data-t="entrenamiento">🏋️ Entrena</button>
+      <button class="tab-btn" onclick="T('nutricion')" data-t="nutricion">🥗 Nutrición</button>
+    </div>
+    <div class="nav-row">
+      <button class="tab-btn" onclick="T('macros')" data-t="macros">📈 Macros</button>
+      <button class="tab-btn" onclick="T('magramind')" data-t="magramind">🤖 MagramindAI</button>
+      <button class="tab-btn" onclick="T('cerrar')" data-t="cerrar">🎯 Cerrar Mes</button>
+    </div>
+  </div>
+</nav>
+
+<button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="arr">↑</span></button>
+
+<!-- ═══ RESUMEN ═══ -->
+<div class="panel active" id="panel-resumen">
+
+  <div class="eye" style="margin-top:4px">Tu proceso</div>
+  <h2 class="sh">Mes 05.<em>Más fuerte.</em></h2>
+  <p class="sub">Ajuste estratégico — 3 días de gym de alta intensidad + 2 sesiones de natación de 2h cada una. Menos volumen, más señal anabólica.</p>
+
+  <div class="kpi-g">
+    <div class="kpi"><div class="kpi-n">+2.1</div><div class="kpi-u">kg</div><div class="kpi-l">Ganados</div></div>
+    <div class="kpi"><div class="kpi-n">23%</div><div class="kpi-u"></div><div class="kpi-l">Meta cumplida</div></div>
+    <div class="kpi"><div class="kpi-n">~70</div><div class="kpi-u">kg</div><div class="kpi-l">Meta Mes 05</div></div>
+    <div class="kpi"><div class="kpi-n">6.9</div><div class="kpi-u">kg</div><div class="kpi-l">Restantes</div></div>
+  </div>
+
+  <div class="c ca">
+    <div class="pb-w">
+      <div class="pb-ll"><span>Progreso total (66 → 75 kg)</span><span>23%</span></div>
+      <div class="pb-t"><div class="pb-f" id="pb1"></div></div>
+    </div>
+    <div class="pb-w" style="margin-top:8px">
+      <div class="pb-ll"><span>Mes 05 — Semana 1 de 4</span><span>Iniciando</span></div>
+      <div class="pb-t"><div class="pb-f" id="pb2" style="background:linear-gradient(90deg,var(--g),#c0ff6b)"></div></div>
+    </div>
+  </div>
+
+  <!-- TMB GETD animado -->
+  <div class="tmb-block">
+    <div class="eye" style="margin-bottom:10px">Tu metabolismo · Factor 0.30 · Mes 05</div>
+    <div class="tmb-row">
+      <div>
+        <div class="tmb-lbl">TMB (tasa metabólica basal)</div>
+        <div class="tmb-val" id="tmbAnim">0</div>
+        <div style="font-size:9px;color:var(--muted)">kcal en reposo absoluto</div>
+      </div>
+      <div style="text-align:right">
+        <div class="tmb-lbl">GETD (con actividad)</div>
+        <div class="tmb-val" id="getdAnim" style="font-size:24px">0</div>
+        <div style="font-size:9px;color:var(--muted)">kcal diarias de mantenimiento</div>
+      </div>
+    </div>
+    <div class="tmb-factor">⚡ TMB × 1.30 = GETD · Factor sedentario-moderado consistente con tu historial</div>
+    <div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center">
+      <div style="background:rgba(255,255,255,.04);border-radius:6px;padding:8px">
+        <div style="font-family:var(--serif);font-size:17px;font-weight:900;color:var(--lime)">2,912</div>
+        <div style="font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Días Gym</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border-radius:6px;padding:8px">
+        <div style="font-family:var(--serif);font-size:17px;font-weight:900;color:var(--lime)">3,484</div>
+        <div style="font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Días Natación 2h</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border-radius:6px;padding:8px">
+        <div style="font-family:var(--serif);font-size:17px;font-weight:900;color:var(--muted)">2,362</div>
+        <div style="font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Descanso</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:9px;color:var(--muted);line-height:1.6">
+      ⚡ Día natación 2h = GETD + gasto real piscina (~1,022 kcal) + superávit lean +300. Así construyes músculo incluso en días de piscina.
+    </div>
+  </div>
+
+  <!-- Semana tipo -->
+  <div class="c">
+    <div class="eye" style="margin-bottom:10px">Estructura semanal Mes 05</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--rs);padding:12px">
+        <div style="font-family:var(--serif);font-size:16px;font-weight:900;color:var(--lime)">DÍA 1</div>
+        <div style="font-size:11px;font-weight:600;margin-top:2px">Tren Superior A</div>
+        <div style="font-size:9px;color:var(--muted)">2,912 kcal · Superávit +750</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--rs);padding:12px">
+        <div style="font-family:var(--serif);font-size:16px;font-weight:900;color:var(--lime)">🏊 NAT 1</div>
+        <div style="font-size:11px;font-weight:600;margin-top:2px">2h · Mín 4km</div>
+        <div style="font-size:9px;color:var(--muted)">3,484 kcal · Lean gain neto</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--rs);padding:12px">
+        <div style="font-family:var(--serif);font-size:16px;font-weight:900;color:var(--lime)">DÍA 2</div>
+        <div style="font-size:11px;font-weight:600;margin-top:2px">Tren Inferior</div>
+        <div style="font-size:9px;color:var(--muted)">2,912 kcal · Superávit +750</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--rs);padding:12px">
+        <div style="font-family:var(--serif);font-size:16px;font-weight:900;color:var(--lime)">🏊 NAT 2</div>
+        <div style="font-size:11px;font-weight:600;margin-top:2px">2h · Mín 4km</div>
+        <div style="font-size:9px;color:var(--muted)">3,484 kcal · Lean gain neto</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--rs);padding:12px">
+        <div style="font-family:var(--serif);font-size:16px;font-weight:900;color:var(--lime)">DÍA 3</div>
+        <div style="font-size:11px;font-weight:600;margin-top:2px">Tren Superior B</div>
+        <div style="font-size:9px;color:var(--muted)">2,912 kcal · Superávit +750</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:12px">
+        <div style="font-family:var(--serif);font-size:16px;font-weight:900;color:var(--muted2)">REST × 2</div>
+        <div style="font-size:11px;font-weight:600;margin-top:2px">Recuperación total</div>
+        <div style="font-size:9px;color:var(--muted)">2,362 kcal · Síntesis muscular</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evolución física -->
+  <div class="eye" style="margin-top:20px;margin-bottom:8px">Evolución física</div>
+  <h2 class="sh" style="font-size:20px">Tu carrera hacia<em> los 75 kg.</em></h2>
+
+  <!-- Race bar -->
+  <div class="race">
+    <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;text-align:center">66 → 75 kg · Progreso real mes a mes</div>
+    <div class="race-lane">
+      <div class="race-fill" id="raceBar" style="width:0"><div class="runner">🏃</div></div>
+      <div class="flag">🏁</div>
+    </div>
+    <div class="hitos">
+      <div class="hito"><div class="hito-l">Inicio</div><div class="hito-v start">66.0</div></div>
+      <div class="hito"><div class="hito-l">M1</div><div class="hito-v">67.8</div></div>
+      <div class="hito"><div class="hito-l">M2</div><div class="hito-v">68.4</div></div>
+      <div class="hito"><div class="hito-l">M3</div><div class="hito-v">68.8</div></div>
+      <div class="hito" style="position:relative">
+        <div class="hito-l" style="color:var(--lime);font-weight:700">M4 ●</div>
+        <div class="hito-v" style="color:var(--lime);font-size:14px">68.1</div>
+        <div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:12px">📍</div>
+      </div>
+      <div class="hito"><div class="hito-l">M5→</div><div class="hito-v proj">~70</div></div>
+      <div class="hito"><div class="hito-l">Meta</div><div class="hito-v proj">75.0</div></div>
+    </div>
+  </div>
+
+  <!-- SVG chart peso — CON etiquetas arriba/abajo corregidas -->
+  <div class="chart-wrap">
+    <svg id="weightChart" viewBox="0 0 360 165" style="width:100%;overflow:visible">
+      <defs>
+        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#3d9a3e"/>
+          <stop offset="90%" style="stop-color:#7ed957"/>
+        </linearGradient>
+        <filter id="glow1"><feGaussianBlur stdDeviation="2" result="cb"/><feMerge><feMergeNode in="cb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <line x1="28" y1="18" x2="332" y2="18" stroke="rgba(255,255,255,.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <text x="30" y="14" fill="#4a5a4a" font-size="8" font-family="DM Sans,sans-serif">75 kg · META</text>
+
+      <!-- Línea real (Inicio→M1→M2→M3→M4) animada -->
+      <!-- Y scale: 66=128, 75=18. Range=9, pixels=110. y=128-((kg-66)/9)*110 -->
+      <!-- Inicio(66)=128, M1(67.8)=106, M2(68.4)=99, M3(68.8)=94.7, M4(68.1)=102.3 -->
+      <polyline id="realLine"
+        points="40,128 90,106 160,99 220,95 275,103"
+        fill="none" stroke="url(#lg1)" stroke-width="2.8"
+        stroke-linecap="round" stroke-linejoin="round" filter="url(#glow1)"
+        stroke-dasharray="260" stroke-dashoffset="260"/>
+      <!-- Proyección punteada M5 -->
+      <polyline id="projLine"
+        points="275,103 316,84 340,18"
+        fill="none" stroke="rgba(126,217,87,.3)" stroke-width="1.8"
+        stroke-dasharray="5,4" stroke-linecap="round" opacity="0"/>
+
+      <!-- Puntos -->
+      <circle id="p0" cx="40"  cy="128" r="0" fill="#6b7d6b" filter="url(#glow1)"/>
+      <circle id="p1" cx="90"  cy="106" r="0" fill="#7ed957" filter="url(#glow1)"/>
+      <circle id="p2" cx="160" cy="99"  r="0" fill="#7ed957" filter="url(#glow1)"/>
+      <circle id="p3" cx="220" cy="95"  r="0" fill="#7ed957" filter="url(#glow1)"/>
+      <circle id="p4" cx="275" cy="103" r="0" fill="#ff8c42" filter="url(#glow1)"/>
+      <circle id="p5" cx="316" cy="84"  r="0" fill="rgba(126,217,87,.5)"/>
+      <circle id="p6" cx="340" cy="18"  r="0" fill="rgba(255,255,255,.2)"/>
+
+      <!-- Labels: peso ARRIBA, mes ABAJO -->
+      <text id="l0w" x="40"  y="120" fill="#6b7d6b" font-size="9" font-family="Playfair Display,serif" font-weight="700" text-anchor="middle" opacity="0">66</text>
+      <text id="l0m" x="40"  y="142" fill="#4a5a4a" font-size="7" font-family="DM Sans" text-anchor="middle" opacity="0">INI</text>
+
+      <text id="l1w" x="90"  y="97"  fill="#7ed957" font-size="9" font-family="Playfair Display,serif" font-weight="700" text-anchor="middle" opacity="0">67.8</text>
+      <text id="l1m" x="90"  y="119" fill="#6b7d6b" font-size="7" font-family="DM Sans" text-anchor="middle" opacity="0">M1</text>
+
+      <text id="l2w" x="160" y="90"  fill="#7ed957" font-size="9" font-family="Playfair Display,serif" font-weight="700" text-anchor="middle" opacity="0">68.4</text>
+      <text id="l2m" x="160" y="112" fill="#6b7d6b" font-size="7" font-family="DM Sans" text-anchor="middle" opacity="0">M2</text>
+
+      <text id="l3w" x="220" y="86"  fill="#7ed957" font-size="9" font-family="Playfair Display,serif" font-weight="700" text-anchor="middle" opacity="0">68.8</text>
+      <text id="l3m" x="220" y="108" fill="#6b7d6b" font-size="7" font-family="DM Sans" text-anchor="middle" opacity="0">M3</text>
+
+      <!-- M4 en naranja — bajó 700g -->
+      <text id="l4w" x="275" y="94"  fill="#ff8c42" font-size="9" font-family="Playfair Display,serif" font-weight="900" text-anchor="middle" opacity="0">68.1</text>
+      <text id="l4m" x="275" y="116" fill="#ff8c42" font-size="7" font-family="DM Sans" font-weight="700" text-anchor="middle" opacity="0">M4 ↓</text>
+
+      <text id="l5w" x="316" y="75"  fill="rgba(126,217,87,.5)" font-size="8" font-family="Playfair Display,serif" font-weight="700" text-anchor="middle" opacity="0">~70</text>
+      <text id="l5m" x="316" y="97"  fill="#4a5a4a" font-size="6" font-family="DM Sans" text-anchor="middle" opacity="0">M5</text>
+      <text id="l6w" x="340" y="10"  fill="rgba(255,255,255,.3)" font-size="8" font-family="Playfair Display,serif" font-weight="700" text-anchor="middle" opacity="0">75</text>
+      <text id="l6m" x="340" y="30"  fill="#4a5a4a" font-size="6" font-family="DM Sans" text-anchor="middle" opacity="0">META</text>
+    </svg>
+    <div style="font-size:9px;color:rgba(255,140,66,.7);margin-top:4px">⬇️ M4: bajó 700g por lesión hombro (press con mancuernas sin indicación). Mes 05: retomamos barra y protocolo correcto.</div>
+  </div>
+
+  <!-- OceanMan countdown -->
+  <div class="eye" style="margin-top:20px;margin-bottom:8px">🌊 OceanMan San Andrés 2026</div>
+  <div class="countdown">
+    <div class="cd-title">🌊 OCEANMAN SAN ANDRÉS</div>
+    <div class="cd-date">22–23 Agosto 2026 · San Andrés Isla · Colombia</div>
+    <div class="cd-nums" id="countdown"></div>
+    <div style="font-size:9px;color:var(--muted);margin-top:10px">Categorías: Sprint 2km · Half 5km · OceanMan 10km</div>
+    <div style="margin-top:8px;background:rgba(126,217,87,.08);border:1px solid var(--border);border-radius:6px;padding:8px;font-size:10px;color:var(--lime);line-height:1.6">
+      🎯 <strong>Tu categoría:</strong> Half OceanMan 5km — con pace proyectado de <strong>1.85 min/100m</strong> para agosto → tiempo estimado <strong>~92 min</strong>
+    </div>
+  </div>
+
+  <!-- Gráfica natación interactiva CON EJES ACOTADOS -->
+  <div class="swim-wrap">
+    <div style="font-family:var(--serif);font-size:16px;font-weight:800;color:var(--lime);margin-bottom:3px">📈 Rendimiento en natación</div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:10px">Oct 2025 – Ago 2026 · Con ejes acotados para lectura clara</div>
+    <div class="tab-sel">
+      <button class="sw-tab active" onclick="showSwim('pace',event)">Pace</button>
+      <button class="sw-tab" onclick="showSwim('dist',event)">Distancia</button>
+      <button class="sw-tab" onclick="showSwim('vol',event)">Volumen</button>
+    </div>
+    <canvas id="swimChart" style="width:100%;height:200px;display:block;"></canvas>
+    <div class="legend-row">
+      <div class="leg-item"><div class="leg-dot" style="background:#7ed957"></div>Real</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(126,217,87,.4)"></div>Proyección</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(255,80,80,.6)"></div>OceanMan 22 ago</div>
+    </div>
+    <div style="margin-top:8px;font-size:9px;color:var(--muted);line-height:1.6">
+      ⚡ <strong style="color:var(--lime)">Mejor pace:</strong> 1.70 min/100m (Dic 12) ·
+      <strong style="color:var(--lime)">Mayor dist:</strong> 4.3km (Abr 19) ·
+      <strong style="color:var(--lime)">Sesiones totales:</strong> 30<br>
+      📊 <em>Gráfica usa mediana mensual para eliminar outliers. La variabilidad alta en Ene/Feb es normal — primera vez a esas distancias.</em>
+    </div>
+  </div>
+
+  <!-- Sección educativa: GYM > NATACIÓN para OceanMan -->
+  <div class="eye" style="margin-top:20px;margin-bottom:8px">🧬 Por qué el gym te hace mejor nadador</div>
+  <h2 class="sh" style="font-size:18px">Más gym =<em> mejor OceanMan.</em></h2>
+  <p class="sub" style="margin-bottom:12px">Esto no es opinión. Es fisiología del rendimiento con evidencia peer-reviewed.</p>
+
+  <div class="evidence">
+    <div class="ev-ref">Hickson et al. (1980) · Journal of Applied Physiology</div>
+    <div class="ev-text">El entrenamiento de fuerza mejora la economía de nado en un <strong>8-12%</strong> — es decir, gastas menos energía para ir a la misma velocidad. Eso se traduce directamente en aguantar más los 5km.</div>
+    <div class="ev-sub">→ Aplicación: 2 sesiones de gym/semana producen más transferencia aeróbica que una tercera sesión de piscina.</div>
+  </div>
+
+  <div class="evidence">
+    <div class="ev-ref">Wilson et al. (2012) · Journal of Strength & Conditioning Research</div>
+    <div class="ev-text">Atletas que combinaron <strong>fuerza + resistencia</strong> con secuenciación correcta (gym primero, cardio después con ≥6h de separación) superaron en rendimiento a los que solo hacían cardio, en un 15% en pruebas de resistencia.</div>
+    <div class="ev-sub">→ Aplicación: La fuerza de tu espalda, hombros y core SE CONVIERTE en propulsión si entrenas los ejercicios correctos.</div>
+  </div>
+
+  <div class="evidence">
+    <div class="ev-ref">Periódización en bloques — Issurin (2010)</div>
+    <div class="ev-text">La estrategia óptima para OceanMan con 14 semanas disponibles es: <strong>construir fuerza ahora</strong> (meses 5-6) y transferir al nado específico en las 4-6 semanas finales antes de la carrera. Si lo haces al revés, llegas cansado y sin reserva muscular.</div>
+    <div class="ev-sub">→ Aplicación: Nadar mucho ahora y entrenar poco es la estrategia que falla en carrera. Tienes tiempo.</div>
+  </div>
+
+  <div class="alert-box" style="margin-top:4px">
+    <div class="alert-title">⚠️ Si solo nadas y entrenas poco en gym</div>
+    <div class="alert-text">No rindes en la piscina porque te falta la base muscular que genera propulsión. No creas cuerpo porque el volumen aeróbico excesivo activa AMPK (vía catabólica) que bloquea mTOR (vía anabólica). Pierdes en los dos frentes.</div>
+  </div>
+
+  <div class="alert-box green" style="margin-top:8px">
+    <div class="alert-title green">✅ Con el esquema del Mes 05</div>
+    <div class="alert-text">2 sesiones gym intensas activan mTOR → construyes músculo. 2 sesiones natación largas (4k+/c/u) construyen la base aeróbica. 2 días de descanso completo → síntesis máxima. Tu hombro se recupera porque no hay sobrecarga axial.</div>
+  </div>
+
+  <!-- Calendario Mes 05 -->
+  <div class="eye" style="margin-top:20px;margin-bottom:8px">📅 Calendario Mayo 2026</div>
+  <div class="c">
+    <div class="cal-month" id="calGrid"></div>
+    <div class="cal-legend">
+      <div class="cal-leg"><div class="cal-leg-dot" style="background:rgba(126,217,87,.3)"></div>Gym</div>
+      <div class="cal-leg"><div class="cal-leg-dot" style="background:rgba(61,154,62,.2)"></div>Natación</div>
+      <div class="cal-leg"><div class="cal-leg-dot" style="background:rgba(255,140,66,.3)"></div>Presencial 🤝</div>
+      <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--card2)"></div>Descanso</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ ENTRENAMIENTO ═══ -->
+<div class="panel" id="panel-entrenamiento">
+  <div class="eye">Metodología minimalista · 8 series colaterales</div>
+  <h2 class="sh">Entrena<em> con intención.</em></h2>
+  <p class="sub">3 días de alta intensidad. Sin cargas axiales en el hombro. Biseries principales + descanso activo estructurado.</p>
+
+  <div class="alert-box" style="margin-bottom:14px">
+    <div class="alert-title">⚠️ Protocolo hombro Mes 05</div>
+    <div class="alert-text">Press de banca con BARRA — retomamos desde 12 Pao en la sesión presencial. NO mancuernas para press: generan desequilibrio bilateral que agrava la lesión. Warm-up obligatorio con movimiento circular y vuelos laterales <strong>5 lb × 20 reps</strong> antes de cualquier empuje.</div>
+  </div>
+
+  <div class="c ca" style="margin-bottom:14px;padding:12px 14px">
+    <div style="font-size:10px;color:var(--lime);line-height:1.8">
+      🔁 <strong>Lógica de la sesión:</strong> 3 biseries principales → entre cada biserie = 8 series de "descanso activo" (vuelos laterales 5lb × 20 + abs de tu elección). Tú decides si las distribuyes 4+4, 3+3+2 o de otra forma entre las biseries. Descanso entre biseries: <strong>1:30 min</strong> después del bloque de hombro+abs.
+    </div>
+  </div>
+
+  <div class="itabs">
+    <button class="ibtn active" onclick="D(this,'d1')">Superior A</button>
+    <button class="ibtn" onclick="D(this,'d2')">Superior B</button>
+    <button class="ibtn" onclick="D(this,'d3')">Inferior</button>
+    <button class="ibtn" onclick="D(this,'dnat')">🏊 Natación</button>
+    <button class="ibtn" onclick="D(this,'dpres')">🤝 Presencial</button>
+  </div>
+
+  <!-- SUPERIOR A -->
+  <div class="ipanel active" id="d1">
+    <div style="background:var(--lglow);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;margin-bottom:12px;font-size:10px;color:var(--lime)">
+      💪 <strong>Tren Superior A</strong> · Pecho + Tríceps (bloque empuje) · 2,912 kcal
+    </div>
+
+    <!-- BISERIE 1 -->
+    <div class="biserie">
+      <div class="biserie-head">Biserie 1 — Empuje horizontal + Tríceps</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Press plano con barra (Smith Machine)</div>
+          <div class="ex-nt">Warm-up: 15 reps con 15lb · Trabajo: 8-12 reps progresivo<br>Escápulas retraídas · Codos 45° · NO baja hasta tocar pecho al inicio</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=press+plano+barra+smith+machine+tecnica+pecho" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">8–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Push-down tríceps con cuerda</div>
+          <div class="ex-nt">Inmediato después del press · Extensión completa al bloqueo · Codos pegados al cuerpo</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=push+down+triceps+cuerda+polea+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">12–15</div><div class="rir">RIR 1</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo × tu decisión (distribuye las 8 series aquí)</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps (manguito rotador — obligatorio)</div>
+        <div class="da-item">⚪ Abs: Dead Bug · Plancha · Bicicleta · Pallof Press (elige)</div>
+        <div class="da-item" style="color:var(--muted);font-size:10px">→ 1:30 min descanso después → siguiente biserie</div>
+      </div>
+    </div>
+
+    <!-- BISERIE 2 -->
+    <div class="biserie">
+      <div class="biserie-head">Biserie 2 — Pecho inclinado + Bíceps</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Press inclinado en máquina</div>
+          <div class="ex-nt">Máquina de pecho inclinado (NO mancuernas libres este mes) · Pecho superior · Progresivo</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=press+inclinado+maquina+pecho+superior+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">8–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Curl con barra</div>
+          <div class="ex-nt">Forma estricta · Sin balanceo · Supinación completa en contracción</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=curl+con+barra+biceps+forma+estricta+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">8–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps</div>
+        <div class="da-item">⚪ Abs de tu elección</div>
+        <div class="da-item" style="color:var(--muted);font-size:10px">→ 1:30 min descanso → siguiente biserie</div>
+      </div>
+    </div>
+
+    <!-- BISERIE 3 -->
+    <div class="biserie">
+      <div class="biserie-head">Biserie 3 — Fondos en paralelas + Core</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Fondos en paralelas asistido</div>
+          <div class="ex-nt">Hombro neutro · Inclinación leve al frente para pecho · Asistencia si es necesario este mes</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=fondos+paralelas+pecho+triceps+tecnica+asistido" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">8–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Farmer's Carry</div>
+          <div class="ex-nt">Grip + antebrazos + estabilidad · 30–40m sin soltar · Fundamental para natación</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=farmers+carry+grip+fuerza+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">30–40s</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo · Cierre de sesión</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps</div>
+        <div class="da-item">⚪ Dead Bug 2 × 15 (cierre de core)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPERIOR B -->
+  <div class="ipanel" id="d2">
+    <div style="background:var(--lglow);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;margin-bottom:12px;font-size:10px;color:var(--lime)">
+      🏊 <strong>Tren Superior B — Tracción</strong> · Espalda + Hombros + Transferencia natación · 2,912 kcal
+    </div>
+
+    <div class="biserie">
+      <div class="biserie-head">Biserie 1 — Dominadas + Face Pulls</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Dominadas o Pulldown <span class="swim-tag">Natación</span></div>
+          <div class="ex-nt">Tracción vertical · Potencia de brazada directa · Asistido si necesario</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=dominadas+pull+up+dorsales+tecnica+correcta" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">6–10</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Face Pulls con cuerda <span class="swim-tag">Natación</span></div>
+          <div class="ex-nt">Manguito rotador · Rotación externa · Rehabilitación hombro · Peso ligero alto volumen</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=face+pulls+manguito+rotador+salud+hombro+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">15–20</div><div class="rir">RIR 1</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps</div>
+        <div class="da-item">⚪ Plancha lateral 30s/lado</div>
+        <div class="da-item" style="color:var(--muted);font-size:10px">→ 1:30 min → siguiente</div>
+      </div>
+    </div>
+
+    <div class="biserie">
+      <div class="biserie-head">Biserie 2 — Remo + Reverse Fly</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Remo con barra <span class="swim-tag">Natación</span></div>
+          <div class="ex-nt">Retracción escapular · Posición hombros en agua · Carga progresiva</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=remo+con+barra+espalda+retraccion+escapular+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">8–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Reverse Fly mancuernas <span class="swim-tag">Natación</span></div>
+          <div class="ex-nt">Deltoides posteriores · Cadena posterior · Salud hombro posterior</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=reverse+fly+deltoides+posteriores+mancuernas+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">12–15</div><div class="rir">RIR 1</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps</div>
+        <div class="da-item">⚪ Dead Bug 12 reps</div>
+        <div class="da-item" style="color:var(--muted);font-size:10px">→ 1:30 min → siguiente</div>
+      </div>
+    </div>
+
+    <div class="biserie">
+      <div class="biserie-head">Biserie 3 — Jalón supino + Core rotacional</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Jalón lateral agarre supino</div>
+          <div class="ex-nt">Dorsales + bíceps · Palmas hacia ti durante todo el rango</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=jalon+lateral+agarre+supino+dorsales+biceps" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">10–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Prensa Pallof <span class="swim-tag">Natación</span></div>
+          <div class="ex-nt">Antirrotación core · Pausa 2s en extensión · Fundamental para posición hidrodinámica</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=pallof+press+antirotacion+core+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">10–12/lado</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo · Cierre</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps</div>
+        <div class="da-item">⚪ Elevaciones de piernas 15 reps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFERIOR -->
+  <div class="ipanel" id="d3">
+    <div style="background:rgba(61,154,62,.06);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;margin-bottom:12px;font-size:10px;color:var(--lime)">
+      🦵 <strong>Tren Inferior</strong> · Cuádriceps + Isquiotibiales + Core · 2,912 kcal · DÍA MÁS CALÓRICO (gym)
+    </div>
+
+    <div class="biserie">
+      <div class="biserie-head">Biserie 1 — Sentadilla + Curl nórdico</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Sentadilla con barra</div>
+          <div class="ex-nt">Carga progresiva · Rodillas siguen pies · Paralelo obligatorio · Carga de ola</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=sentadilla+con+barra+tecnica+hipertrofia+correcta" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">4</div><div class="ex-rp">6–10</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Curl nórdico <span class="swim-tag">Natación</span></div>
+          <div class="ex-nt">Isquiotibiales excéntricos · Potencia de patada · Baja en 4 seg</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=nordic+curl+isquiotibiales+excentrico+patada+natacion" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">6–8</div><div class="rir">RIR 1</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps (sí, también en pierna — hombro necesita volumen)</div>
+        <div class="da-item">⚪ Dead Bug 12 reps</div>
+        <div class="da-item" style="color:var(--muted);font-size:10px">→ 1:30 min → siguiente</div>
+      </div>
+    </div>
+
+    <div class="biserie">
+      <div class="biserie-head">Biserie 2 — RDL + Hip Thrust</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Peso muerto rumano (RDL)</div>
+          <div class="ex-nt">Cadena posterior completa · ROM completo · Espalda neutra</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=peso+muerto+rumano+RDL+isquiotibiales+tecnica+correcta" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">8–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Hip Thrust</div>
+          <div class="ex-nt">Glúteos · Pausa 1s arriba · Activación máxima glúteo medio</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=hip+thrust+gluteos+tecnica+hipertrofia+correcta" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">10–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps</div>
+        <div class="da-item">⚪ Pallof press 10/lado</div>
+        <div class="da-item" style="color:var(--muted);font-size:10px">→ 1:30 min → siguiente</div>
+      </div>
+    </div>
+
+    <div class="biserie">
+      <div class="biserie-head">Biserie 3 — Búlgara + Calf Raises</div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Sentadilla búlgara dividida</div>
+          <div class="ex-nt">Unilateral · Cuádriceps + glúteos · Estabilidad de tobillo en virajes</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=sentadilla+bulgara+dividida+unilateral+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">3</div><div class="ex-rp">8–12/pierna</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="ex-r">
+        <div>
+          <div class="ex-n">Calf Raises + Leg Curl</div>
+          <div class="ex-nt">Pantorrillas → Isquiotibiales · Pausa 1s arriba en calf</div>
+          <a class="vtog" href="https://www.youtube.com/results?search_query=calf+raises+pantorrillas+leg+curl+tecnica" target="_blank">▶ YouTube</a>
+        </div>
+        <div class="ex-meta"><div class="ex-s">2+2</div><div class="ex-rp">15–20 / 10–12</div><div class="rir">RIR 2</div></div>
+      </div>
+      <div class="descanso-activo">
+        <div class="da-label">⏳ Descanso activo · Cierre de sesión</div>
+        <div class="da-item">🔵 Vuelos laterales 5lb × 20 reps</div>
+        <div class="da-item">⚪ Rotación con minas terrestres 10/lado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NATACIÓN -->
+  <div class="ipanel" id="dnat">
+    <div style="background:rgba(61,154,62,.08);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;margin-bottom:12px;font-size:10px;color:var(--lime)">
+      🏊 <strong>Protocolo Natación Mes 05</strong> · 2 sesiones/sem · 2h · Mín 4km/sesión · Objetivo: 8–10km/sem
+    </div>
+
+    <div class="c">
+      <div class="eye" style="margin-bottom:8px">Estructura sesión 2h (Fase 2 — Desarrollo)</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:12px">
+          <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--lime);margin-bottom:6px">CALENTAMIENTO · 20 min · ~800m</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.7">200m técnica libre lenta · 200m pull (solo brazos, boya entre piernas) · 200m kick (solo patada, tabla) · 200m técnica combinada</div>
+        </div>
+        <div style="background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:12px">
+          <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--lime);margin-bottom:6px">BLOQUE AERÓBICO Z2 · 50 min · ~2.0km</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.7">4 × 500m a pace conversacional (puedes hablar, ritmo sostenible) · Pausa 45s entre series · Enfócate en la técnica de entrada de mano y rolado de cadera</div>
+        </div>
+        <div style="background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:12px">
+          <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--lime);margin-bottom:6px">UMBRALES · 25 min · ~1.0km</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.7">5 × 200m a 85% FCmax (sientes que puedes hablar pero no cómodamente) · Pausa 30s · Este es el trabajo que mejora el pace</div>
+        </div>
+        <div style="background:var(--card2);border:1px solid var(--borderl);border-radius:var(--rs);padding:12px">
+          <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--lime);margin-bottom:6px">VUELTA A CALMA · 15 min · ~300m</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.7">300m muy suave · Técnica de sighting (levanta la cabeza cada 6 brazadas simulando aguas abiertas) · Eso es OceanMan</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:9px;color:var(--muted);line-height:1.6">📊 Total sesión: ~4.1km · Si llegas a 4km antes de los 2h, añade un bloque adicional de 500m Z2</div>
+    </div>
+
+    <div class="c" style="margin-top:6px">
+      <div class="eye" style="margin-bottom:8px">Protocolo de hidratación intra-natación</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.7">Deja el shaker en el borde de la piscina. Cada vuelta larga (500m) o cada 15 min → toma 2–3 sorbos del Agua de los Dioses. Los geles Going: consúmelos al minuto 45 y al minuto 90 si la sesión llega a ese punto.</div>
+    </div>
+  </div>
+
+  <!-- PRESENCIAL -->
+  <div class="ipanel" id="dpres">
+    <div class="eye" style="margin-bottom:8px">Sesiones presenciales programadas · Mes 05</div>
+    <div class="session-grid" id="sessGrid">
+      <div onclick="toggleSess(0)" id="sess0" class="sess-box"><div class="sess-n">12</div><div class="sess-lbl">PM · May</div></div>
+      <div onclick="toggleSess(1)" id="sess1" class="sess-box"><div class="sess-n">13</div><div class="sess-lbl">PM · May</div></div>
+      <div onclick="toggleSess(2)" id="sess2" class="sess-box"><div class="sess-n">20</div><div class="sess-lbl">PM · May</div></div>
+      <div onclick="toggleSess(3)" id="sess3" class="sess-box"><div class="sess-n">21</div><div class="sess-lbl">PM · May</div></div>
+      <div onclick="toggleSess(4)" id="sess4" class="sess-box"><div class="sess-n">26</div><div class="sess-lbl">AM · May</div></div>
+      <div onclick="toggleSess(5)" id="sess5" class="sess-box"><div class="sess-n">27</div><div class="sess-lbl">AM · May</div></div>
+      <div onclick="toggleSess(6)" id="sess6" class="sess-box"><div class="sess-n">28</div><div class="sess-lbl">AM · May</div></div>
+    </div>
+    <div style="font-size:9px;color:var(--muted);margin-bottom:10px">Toca cada fecha para marcarla completada. Objetivo: mínimo 3 de 7 sesiones.</div>
+    <a class="wa-btn" href="https://wa.me/573165754416?text=Hola%20Mauricio%2C%20quiero%20confirmar%20nuestra%20sesión%20presencial%20del%20Mes%2005%20🏋️" target="_blank">📱 Confirmar sesión presencial</a>
+  </div>
+</div>
+
+<!-- ═══ NUTRICIÓN ═══ -->
+<div class="panel" id="panel-nutricion">
+  <div class="eye">Comidas prácticas · densas · bajo IG</div>
+  <h2 class="sh">Come para<em> rendir.</em></h2>
+  <p class="sub">La señora que cocina tiene las instrucciones exactas. Comidas simples, carbos complejos, proteína real. Sin picos de insulina.</p>
+
+  <div class="itabs">
+    <button class="ibtn active" onclick="N(this,'n1')">Día Gym</button>
+    <button class="ibtn" onclick="N(this,'n2')">Día Natación</button>
+    <button class="ibtn" onclick="N(this,'n3')">Descanso</button>
+    <button class="ibtn" onclick="N(this,'nsupp')">💊 Suplementos</button>
+    <button class="ibtn" onclick="N(this,'ndetox')">🌿 Detox</button>
+  </div>
+
+  <!-- DÍA GYM -->
+  <div class="ipanel active" id="n1">
+    <div class="kb">
+      <div><div class="kb-big">2,912</div><div class="kb-l">kcal · Días de gym</div></div>
+      <div style="text-align:right"><div style="font-family:var(--serif);font-size:18px;font-weight:900;color:var(--lime)">+750</div><div class="kb-l">Superávit · Lean Gain</div></div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:12px;line-height:1.6">🥘 <strong style="color:var(--white)">Instrucciones para la señora:</strong> Arroz blanco con ajo y cebolla · Lentejas o fríjoles · Pollo o carne asada · Verdura cocida o ensalada. Evitar fritos, harinas blancas, jugos de caja.</div>
+    <div class="meal"><div class="mn">1</div><div style="overflow:hidden"><div class="mt">Desayuno</div><div class="mti">7:00–8:00 am · Antes de entrenar</div></div><ul class="mf"><li>3 huevos enteros + 1 arepa de choclo (carbos complejos, bajo IG)</li><li>½ aguacate (grasas saludables + potasio)</li><li>1 té negro sin azúcar</li></ul></div>
+    <div class="meal"><div class="mn">2</div><div style="overflow:hidden"><div class="mt">Post-entreno · Ventana 30 min</div></div><ul class="mf"><li>1 scoop Proton Whey en agua (25g proteína)</li><li>Intra-entreno: Applied CarbX sorbeado durante la sesión</li></ul></div>
+    <div class="meal"><div class="mn">3</div><div style="overflow:hidden"><div class="mt">Almuerzo</div><div class="mti">12:00–1:00 pm</div></div><ul class="mf"><li>200g pechuga asada o 3 perniles de pollo</li><li>250g arroz con lentejas (arroz + leguminosa = proteína completa + IG bajo)</li><li>Ensalada verde libre · 1 té negro</li></ul></div>
+    <div class="meal"><div class="mn">4</div><div style="overflow:hidden"><div class="mt">Media tarde</div></div><ul class="mf"><li>1 banano maduro + 30g avena en hojuelas (carbos rápidos + fibra)</li><li>20g maní sin sal (grasas + proteína)</li></ul></div>
+    <div class="meal"><div class="mn">5</div><div style="overflow:hidden"><div class="mt">Cena</div><div class="mti">7:00–8:00 pm</div></div><ul class="mf"><li>200g filete de res o pavo asado</li><li>200g batata/papa criolla (IG moderado, mejor que arroz en la noche)</li><li>Brócoli o espinaca libre · 1 limonada sin azúcar</li></ul></div>
+    <div class="meal"><div class="mn">∞</div><div style="overflow:hidden"><div class="mt">Antes de dormir</div></div><ul class="mf"><li>1 rodaja de piña (digestión) · 10g pistachos · 1 té verde</li></ul></div>
+    <div class="c" style="margin-top:12px"><div class="eye" style="margin-bottom:6px">Hidratación · 3,400 ml</div><div class="wrow" id="wt"></div><div style="font-size:9px;color:var(--muted);margin-top:6px">Completados: <span style="color:var(--lime);font-weight:700" id="wc">0 / 11</span></div></div>
+  </div>
+
+  <!-- DÍA NATACIÓN -->
+  <div class="ipanel" id="n2">
+    <div class="kb">
+      <div><div class="kb-big">3,484</div><div class="kb-l">kcal · Días de natación 2h</div></div>
+      <div style="text-align:right"><div style="font-family:var(--serif);font-size:18px;font-weight:900;color:var(--lime)">+300</div><div class="kb-l">Lean gain neto · Post gasto</div></div>
+    </div>
+    <div style="font-size:10px;color:rgba(255,140,66,.8);margin-bottom:12px;line-height:1.6;background:rgba(255,140,66,.06);border:1px solid rgba(255,140,66,.2);border-radius:6px;padding:8px">⚡ Día natación gasto real: ~1,022 kcal. Con 3,484 kcal tienes un lean gain neto de +300 kcal. Así construyes músculo incluso en días de piscina.</div>
+    <div class="meal"><div class="mn">1</div><div style="overflow:hidden"><div class="mt">Desayuno · Pre-nado 2h antes</div></div><ul class="mf"><li>3 huevos revueltos + 60g avena en leche de coco (carbos de absorción media)</li><li>1 banano + 1 té negro</li></ul></div>
+    <div class="meal"><div class="mn">2</div><div style="overflow:hidden"><div class="mt">Intra-natación · En el borde de piscina</div></div><ul class="mf"><li>Applied CarbX: 1 scoop pre + 1 scoop intra (en shaker con Agua de los Dioses)</li><li>Beet Elite: 1 scoop sorbeado 30 min antes de entrar al agua</li><li>Gel Going: 1 sachet al min 45 · 1 adicional al min 90 si lo necesitas</li><li>Sales Farmatodo: en el shaker intra</li></ul></div>
+    <div class="meal"><div class="mn">3</div><div style="overflow:hidden"><div class="mt">Almuerzo · Post-nado 45 min</div></div><ul class="mf"><li>250g pollo o tilapia asada</li><li>300g arroz blanco con ajo (máximo glucógeno post-natación)</li><li>Fríjoles o lentejas · Verdura libre · 1 té negro</li></ul></div>
+    <div class="meal"><div class="mn">4</div><div style="overflow:hidden"><div class="mt">Media tarde</div></div><ul class="mf"><li>Sandwich de pan integral con atún y aguacate (proteína + carbos + grasas)</li><li>1 manzana verde</li></ul></div>
+    <div class="meal"><div class="mn">5</div><div style="overflow:hidden"><div class="mt">Cena · Más calórica que en días normales</div></div><ul class="mf"><li>200g pechuga o salmón</li><li>250g pasta integral o batata (carbos nocturnos para recuperación)</li><li>Espinaca o brócoli · 1 limonada</li></ul></div>
+    <div class="meal"><div class="mn">∞</div><div style="overflow:hidden"><div class="mt">Antes de dormir</div></div><ul class="mf"><li>1 vaso de leche de coco + 10g maní (caseína natural nocturna)</li></ul></div>
+  </div>
+
+  <!-- DESCANSO -->
+  <div class="ipanel" id="n3">
+    <div class="kb">
+      <div><div class="kb-big">2,362</div><div class="kb-l">kcal · Días de descanso</div></div>
+      <div style="text-align:right"><div style="font-family:var(--serif);font-size:18px;font-weight:900;color:var(--muted)">+200</div><div class="kb-l">Superávit mínimo · Síntesis</div></div>
+    </div>
+    <div class="meal"><div class="mn">1</div><div style="overflow:hidden"><div class="mt">Desayuno</div></div><ul class="mf"><li>1 tocineta + 1 salchicha pavo + 3 claras + 1 yema</li><li>Cebolla, tomate, parmesano · 1 té negro</li></ul></div>
+    <div class="meal"><div class="mn">2</div><div style="overflow:hidden"><div class="mt">Media mañana</div></div><ul class="mf"><li>20g frutos secos (maní, almendras, pistachos)</li><li>1 yogurt griego natural (proteína + probióticos)</li></ul></div>
+    <div class="meal"><div class="mn">3</div><div style="overflow:hidden"><div class="mt">Almuerzo</div></div><ul class="mf"><li>250g carne o pollo asado</li><li>200g arroz + 100g fríjoles (proteína completa sin suplementos)</li><li>Ensalada libre · Flor de jamaica sin azúcar</li></ul></div>
+    <div class="meal"><div class="mn">4</div><div style="overflow:hidden"><div class="mt">Media tarde</div></div><ul class="mf"><li>80g maizpira natural · 1 manzana verde</li></ul></div>
+    <div class="meal"><div class="mn">5</div><div style="overflow:hidden"><div class="mt">Cena · Ligera</div></div><ul class="mf"><li>150g tilapia o pechuga</li><li>150g papa criolla cocida · Espinaca libre</li></ul></div>
+    <div class="meal"><div class="mn">∞</div><div style="overflow:hidden"><div class="mt">Novedades nutricionales del mes</div></div><ul class="mf"><li>🍗 Patas de pollo: 2×/mes · 200–400g · Colágeno articular</li><li>🫀 Hígado res/pollo: 2×/mes · 200–400g · Hierro hemo + B12</li><li>🌺 Flor de jamaica: libre como agua o infusión</li><li>🟤 Tamarindo: 1–2×/sem sin azúcar como sobremesa</li></ul></div>
+  </div>
+
+  <!-- SUPLEMENTOS -->
+  <div class="ipanel" id="nsupp">
+    <div class="eye" style="margin-bottom:10px">Stack completo Mes 05 · Timing exacto</div>
+
+    <div class="c ca">
+      <!-- TABLA DE TIMING -->
+      <div style="margin-bottom:14px">
+        <div style="font-size:9px;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">⏰ Cuándo tomar cada suplemento</div>
+        <div class="sup-timing">
+          <div class="timing-box">
+            <div class="timing-event">Pre-gym (30 min antes)</div>
+            <div class="timing-detail">🔴 Beet Elite (sorbear)<br>🔵 CarbX en shaker</div>
+          </div>
+          <div class="timing-box">
+            <div class="timing-event">Intra-gym</div>
+            <div class="timing-detail">🔵 CarbX (continuar)<br>💧 Sales Farmatodo</div>
+          </div>
+          <div class="timing-box">
+            <div class="timing-event">Post-gym (≤30 min)</div>
+            <div class="timing-detail">🟢 Proton Whey 1 scoop<br>❌ No Beet después</div>
+          </div>
+          <div class="timing-box">
+            <div class="timing-event">Pre-natación (30 min)</div>
+            <div class="timing-detail">🔴 Beet Elite (sorbear)<br>🔵 CarbX en shaker</div>
+          </div>
+          <div class="timing-box">
+            <div class="timing-event">Intra-natación</div>
+            <div class="timing-detail">🔵 CarbX (continuar)<br>🍬 Gel Going min 45<br>💧 Sales + Agua Dioses</div>
+          </div>
+          <div class="timing-box">
+            <div class="timing-event">Post-natación</div>
+            <div class="timing-detail">❌ NO Whey (no aplica)<br>🍽️ Comida real inmediata</div>
+          </div>
+          <div class="timing-box">
+            <div class="timing-event">Antes de dormir</div>
+            <div class="timing-detail">⚡ Creatina Atomic<br>(cualquier momento es OK, este es el ideal)</div>
+          </div>
+          <div class="timing-box">
+            <div class="timing-event">Con comida principal</div>
+            <div class="timing-detail">🌿 Milk Thistle 150mg<br>🌱 Zarzaparrilla Gomartí</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sup">
+        <div class="sup-dot" style="background:var(--lime)"></div>
+        <div>
+          <div class="sup-n">Proton Whey SmartMuscle</div>
+          <div class="sup-d">1 scoop (25g proteína) · Solo post-gym</div>
+          <div class="sup-w">Síntesis proteica en ventana anabólica. <strong>NO post-natación</strong> — en piscina el estómago no lo absorbe bien y puede causar náuseas.</div>
+          <div class="sup-wh">⏰ Post-gym únicamente · Máx 30 min después</div>
+        </div>
+      </div>
+
+      <div class="sup">
+        <div class="sup-dot" style="background:var(--g)"></div>
+        <div>
+          <div class="sup-n">Creatina Atomic (monohidrato)</div>
+          <div class="sup-d">5g diarios · Antes de dormir o última comida</div>
+          <div class="sup-w"><strong>NUNCA pre o intra natación</strong> — retiene agua intracelular y produce sensación de "embuche" que arruina el rendimiento en agua. El timing nocturno es ideal y consistente.</div>
+          <div class="sup-wh">⏰ Antes de dormir · Todos los días</div>
+        </div>
+      </div>
+
+      <div class="sup">
+        <div class="sup-dot" style="background:#5db83f"></div>
+        <div>
+          <div class="sup-n">Applied Nutrition CarbX (dextrina cíclica)</div>
+          <div class="sup-d">30g pre + 30g intra · Gym y Natación</div>
+          <div class="sup-w">Carbohidrato de absorción media — no produce pico insulínico, sostiene la glucemia durante el esfuerzo. Ideal para sesiones largas. En gym: en el shaker durante el entreno.</div>
+          <div class="sup-wh">⏰ Pre-entreno + intra · Gym y Natación</div>
+        </div>
+      </div>
+
+      <div class="sup">
+        <div class="sup-dot" style="background:#ff4444"></div>
+        <div>
+          <div class="sup-n">Beet Elite Max (remolacha + creatina + arginina)</div>
+          <div class="sup-d">1 scoop (10g) · Sorbeado, no de un tiro</div>
+          <div class="sup-w">El nitrato de la remolacha mejora la vasodilatación y la economía de O₂ en un 6–8% (Wylie et al., 2013). Sorbear lentamente activa la conversión nitrito→óxido nítrico en la saliva. Tragarlo de golpe pierde este efecto. <strong>Solo pre-entreno</strong> — la creatina adicional está calculada en la dosis de Atomic.</div>
+          <div class="sup-wh">⏰ Pre-gym y pre-natación · 30 min antes · SORBEADO</div>
+        </div>
+      </div>
+
+      <div class="sup">
+        <div class="sup-dot" style="background:#ff8c42"></div>
+        <div>
+          <div class="sup-n">Geles Going (energéticos)</div>
+          <div class="sup-d">1 sachet por sesión · Probar 2 si necesitas más energía</div>
+          <div class="sup-w"><strong>Solo intra-natación</strong> — no en gym (tienes CarbX para eso). Consúmelo al minuto 45. Si la sesión dura 90+ min, segundo gel al minuto 90. Sabores mixtos sin cafeína para sesiones tarde.</div>
+          <div class="sup-wh">⏰ Min 45 intra-natación · Solo piscina</div>
+        </div>
+      </div>
+
+      <div class="sup">
+        <div class="sup-dot" style="background:#66ccff"></div>
+        <div>
+          <div class="sup-n">Sales Hidratantes Farmatodo</div>
+          <div class="sup-d">Según instrucciones del envase · Todos los días de entreno</div>
+          <div class="sup-w">Repone sodio, potasio y magnesio drenados por el sudor. Soluciona los calambres que describes. Agrégalo al Agua de los Dioses de piscina y al shaker de gym.</div>
+          <div class="sup-wh">⏰ Intra gym e intra natación · Todos los días de entreno</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETOX -->
+  <div class="ipanel" id="ndetox">
+    <div class="eye" style="margin-bottom:8px">🌿 Protocolo Hepatoprotector Mes 05</div>
+    <h2 class="sh" style="font-size:18px">Hígado limpio,<em> suplementos que funcionan.</em></h2>
+    <p class="sub">Todo el stack que estás iniciando tiene metabolismo hepático. Limpiamos primero, cargamos después.</p>
+
+    <div class="c ca">
+      <div style="font-size:11px;font-weight:700;color:var(--lime);margin-bottom:10px">FASE 1 — Detox de choque 7 días (iniciar esta semana)</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:var(--card2);border-radius:var(--rs);padding:12px">
+          <div style="font-size:10px;font-weight:700;color:var(--lime)">Días 1–5 · Alimentación normal + jugo verde en ayunas</div>
+          <ul class="mf" style="margin-top:6px">
+            <li>Mezclar en licuadora: 1 arbolito brócoli + 1 rama apio + ¼ mango semibiche + 1 limón + ½ manzana + 1 vaso agua</li>
+            <li>Tomar en ayunas · Esperar 1–2 horas antes del desayuno</li>
+            <li>Resto del día: plan nutricional normal</li>
+          </ul>
+        </div>
+        <div style="background:var(--card2);border-radius:var(--rs);padding:12px">
+          <div style="font-size:10px;font-weight:700;color:var(--lime)">Día 6 · Solo piña + agua (déjalo para sábado)</div>
+          <ul class="mf" style="margin-top:6px">
+            <li>2 piñas medianas partidas en 6 porciones cada una</li>
+            <li>1 porción cada hora · Solo con agua</li>
+            <li>No trabajar ni hacer actividad intensa ese día</li>
+          </ul>
+        </div>
+        <div style="background:var(--card2);border-radius:var(--rs);padding:12px">
+          <div style="font-size:10px;font-weight:700;color:var(--lime)">Día 7 · Alimentación de transición</div>
+          <ul class="mf" style="margin-top:6px">
+            <li>C1: Caldo de pollo o carne con ajo, papa, sal y cilantro (sin aceite) + té verde</li>
+            <li>C2: Té verde + 3 galletas de arroz inflado</li>
+            <li>C3: 150g pollo o carne + 120g verdura</li>
+            <li>C4: Té verde + 1 porción piña</li>
+            <li>C5: Té verde + 220g salmón con verdura</li>
+            <li>C6: Té negro</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="c" style="margin-top:6px">
+      <div style="font-size:11px;font-weight:700;color:var(--lime);margin-bottom:10px">FASE 2 — Mantenimiento post-detox (todo el Mes 05)</div>
+      <div class="sup">
+        <div class="sup-dot" style="background:#8b5cf6"></div>
+        <div>
+          <div class="sup-n">Zarzaparrilla Gomartí (3 tarros)</div>
+          <div class="sup-d">Según indicaciones del envase</div>
+          <div class="sup-w">Extracto de 12 raíces ancestrales — depurativo de sangre, hígado y órganos vitales. Antiinflamatorio sistémico. Úsalos desde el día 8 del detox hasta terminar los 3 tarros consecutivamente.</div>
+          <div class="sup-wh">⏰ Según envase · Empieza el día 8</div>
+        </div>
+      </div>
+      <div class="sup">
+        <div class="sup-dot" style="background:#10b981"></div>
+        <div>
+          <div class="sup-n">Milk Thistle (Silimarina)</div>
+          <div class="sup-d">150–300 mg/día · Con la comida principal</div>
+          <div class="sup-w">Hepatoprotector con la evidencia clínica más sólida disponible (Flora et al., 1998). Protege el hepatocito activamente mientras el hígado procesa la nueva carga metabólica de los suplementos. No interrumpir durante el mes.</div>
+          <div class="sup-wh">⏰ Con almuerzo · Todo el mes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MACROS TRACKER ═══ -->
+<div class="panel" id="panel-macros">
+  <div class="eye">Registro diario</div>
+  <h2 class="sh">Tus macros.<em>Tu control.</em></h2>
+  <p class="sub">Registra cada día. La adherencia del Mes 04 fue 56% — en Mes 05 el objetivo es llegar al 75%. Los datos que registras aquí alimentan tu análisis mensual.</p>
+
+  <!-- Stats resumen -->
+  <div class="macro-stats-grid" id="macroStats">
+    <div class="macro-stat"><div class="macro-stat-n" id="avgKcal">—</div><div class="macro-stat-l">kcal prom/día</div></div>
+    <div class="macro-stat"><div class="macro-stat-n" id="avgProt">—</div><div class="macro-stat-l">g prot prom</div></div>
+    <div class="macro-stat"><div class="macro-stat-n" id="diasReg">0</div><div class="macro-stat-l">Días registrados</div></div>
+    <div class="macro-stat"><div class="macro-stat-n" id="adher">0%</div><div class="macro-stat-l">Adherencia conteo</div></div>
+  </div>
+
+  <!-- Objetivos del día -->
+  <div class="c ca" style="margin-bottom:12px">
+    <div class="eye" style="margin-bottom:6px">Objetivos diarios Mes 05</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+      <div><div style="font-family:var(--serif);font-size:18px;font-weight:900;color:var(--lime)">136–150g</div><div style="font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Proteína</div></div>
+      <div><div style="font-family:var(--serif);font-size:18px;font-weight:900;color:var(--lime)">300–380g</div><div style="font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Carbos</div></div>
+      <div><div style="font-family:var(--serif);font-size:18px;font-weight:900;color:var(--lime)">80–100g</div><div style="font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Grasas</div></div>
+    </div>
+  </div>
+
+  <!-- Formulario registro nuevo día -->
+  <div class="c" id="macroForm">
+    <div class="eye" style="margin-bottom:10px">Registrar día de hoy</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div>
+        <div style="font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Fecha</div>
+        <input type="date" id="regDate" class="macro-inp" style="width:100%;font-size:12px;font-family:var(--sans)">
+      </div>
+      <div>
+        <div style="font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Tipo de día</div>
+        <select id="regTipo" class="macro-inp" style="width:100%;font-size:11px;font-family:var(--sans)">
+          <option value="GYM">GYM</option>
+          <option value="NAT">Natación</option>
+          <option value="REST">Descanso</option>
+        </select>
+      </div>
+    </div>
+    <div class="macro-inputs" style="margin-bottom:10px">
+      <div class="macro-inp-wrap">
+        <div class="macro-inp-lbl">Kcal</div>
+        <input type="number" id="regKcal" class="macro-inp" placeholder="0" min="0" max="6000">
+      </div>
+      <div class="macro-inp-wrap">
+        <div class="macro-inp-lbl">Prot g</div>
+        <input type="number" id="regProt" class="macro-inp" placeholder="0" min="0" max="400">
+      </div>
+      <div class="macro-inp-wrap">
+        <div class="macro-inp-lbl">Carb g</div>
+        <input type="number" id="regCarb" class="macro-inp" placeholder="0" min="0" max="800">
+      </div>
+      <div class="macro-inp-wrap">
+        <div class="macro-inp-lbl">Gras g</div>
+        <input type="number" id="regGrasa" class="macro-inp" placeholder="0" min="0" max="300">
+      </div>
+      <div class="macro-inp-wrap">
+        <div class="macro-inp-lbl">Nat km</div>
+        <input type="number" id="regNat" class="macro-inp" placeholder="0" step="0.1" min="0" max="20">
+      </div>
+    </div>
+    <button class="add-day-btn" onclick="addMacroDay()">+ Registrar este día</button>
+  </div>
+
+  <!-- Lista de días registrados -->
+  <div id="macroDays"></div>
+
+  <div style="text-align:center;margin-top:10px">
+    <button onclick="clearMacros()" style="background:transparent;border:1px solid rgba(255,80,80,.3);color:rgba(255,80,80,.6);padding:6px 16px;border-radius:100px;font-size:10px;cursor:pointer;">Limpiar todos los registros</button>
+  </div>
+</div>
+
+<!-- ═══ MAGRAMIND ═══ -->
+<div class="panel" id="panel-magramind">
+  <div class="gpt-b">
+    <div class="gpt-i">🤖</div>
+    <div class="gpt-t">MAGRAMIND AI</div>
+    <p class="gpt-d">Entrenado para este plan. Dudas de nutrición, ejercicios, sustituciones, natación, timing de suplementos — disponible 24/7.</p>
+    <a class="gpt-btn" href="https://chatgpt.com/g/g-69d448b7012081919b19579c2f8d8292-magramind-ai" target="_blank">✨ Abrir MagramindAI</a>
+  </div>
+  <div class="c">
+    <div class="eye" style="margin-bottom:10px">Instalar como app en tu celular</div>
+    <div class="pwa">
+      <div class="pwa-t">🍎 iPhone — Safari</div>
+      <div class="pwa-s"><div class="pwa-n">1</div><div>Abre en <strong>Safari:</strong> <span style="color:var(--lime);font-size:9px">chatgpt.com/g/g-69d448b7012081919b19579c2f8d8292-magramind-ai</span></div></div>
+      <div class="pwa-s"><div class="pwa-n">2</div><div>Toca <strong>⬆️ Compartir</strong> → <strong>"Añadir a pantalla de inicio"</strong></div></div>
+      <div class="pwa-s"><div class="pwa-n">3</div><div>Nómbralo <strong>"MagramindAI"</strong> y confirma</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CERRAR MES ═══ -->
+<div class="panel" id="panel-cerrar">
+  <div class="cl-h">
+    <div style="font-size:32px;margin-bottom:8px">🎯</div>
+    <div class="cl-t">CERRAR MES 05</div>
+    <p class="cl-d">Peso de cierre en ayunas, báscula clínica. Mauricio lo recibe y construye el Mes 06.</p>
+    <div id="wForm">
+      <div style="font-size:9px;color:var(--muted);margin-bottom:6px">Tu peso hoy (kg)</div>
+      <input type="number" class="wt-in" id="wIn" placeholder="0.0" step="0.1" min="60" max="90">
+      <div style="font-size:9px;color:var(--muted);margin:6px auto 14px;max-width:280px;line-height:1.6">📸 ¿Tienes foto del pesaje? Envíala — es tu evidencia histórica.</div>
+      <button class="send-btn" onclick="sendW()">Enviar mi avance ✨</button>
+    </div>
+    <div class="cele" id="cele"><div style="font-size:36px">🎉</div><div class="cele-g" id="cGain"></div><p id="cTxt" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px"></p></div>
+  </div>
+
+  <div class="c ca">
+    <div class="eye" style="margin-bottom:8px">Enviar peso por WhatsApp</div>
+    <button class="send-btn" style="width:100%" onclick="sendToWA()">📱 Enviar peso a Mauricio</button>
+    <div style="margin-top:6px;font-size:9px;color:var(--muted);text-align:center"><strong style="color:var(--lime)">fitmagrasystems@gmail.com</strong></div>
+  </div>
+
+  <div class="c">
+    <div class="eye" style="margin-bottom:8px">Registro fotográfico · opcional</div>
+    <!-- Nota teleprompter primero -->
+    <div style="background:rgba(255,140,0,.1);border:2px solid rgba(255,140,0,.5);border-radius:var(--r);padding:14px;margin-bottom:12px;animation:notePulse 2s infinite;">
+      <div style="overflow:hidden;height:22px;position:relative;margin-bottom:10px">
+        <div style="font-size:12px;font-weight:900;color:#ffaa00;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;position:absolute;animation:teleprompter 10s linear infinite">
+          &nbsp;&nbsp;&nbsp;&nbsp;⚠️&nbsp;LEER&nbsp;PRIMERO&nbsp;&nbsp;&nbsp;⚠️&nbsp;LEER&nbsp;PRIMERO&nbsp;&nbsp;&nbsp;⚠️&nbsp;LEER&nbsp;PRIMERO&nbsp;&nbsp;&nbsp;⚠️&nbsp;LEER&nbsp;PRIMERO&nbsp;&nbsp;&nbsp;
+        </div>
+      </div>
+      <p style="font-size:10px;color:#ffcc77;line-height:1.7;margin:0;border-top:1px solid rgba(255,140,0,.2);padding-top:8px">
+        📸 Las fotos <strong>no se adjuntan automáticamente</strong> al correo desde esta página.<br>
+        Selecciona las fotos → abre el correo → adjúntalas manualmente desde tu galería.<br>
+        <span style="color:rgba(255,200,100,.7)">O envíalas por WhatsApp al <strong>3165754416</strong> — más rápido.</span>
+      </p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px">
+      <div class="upload-i" onclick="document.getElementById('fp1').click()"><span class="ico">⚖️</span><label style="font-size:9px"><strong>Pesaje</strong></label><input type="file" id="fp1" accept="image/*" style="display:none" onchange="sf(this,'fn1')"><div class="fn" id="fn1"></div></div>
+      <div class="upload-i" onclick="document.getElementById('fp2').click()"><span class="ico">🧍</span><label style="font-size:9px"><strong>Frente</strong></label><input type="file" id="fp2" accept="image/*" style="display:none" onchange="sf(this,'fn2')"><div class="fn" id="fn2"></div></div>
+      <div class="upload-i" onclick="document.getElementById('fp3').click()"><span class="ico">🏋️</span><label style="font-size:9px"><strong>Espalda</strong></label><input type="file" id="fp3" accept="image/*" style="display:none" onchange="sf(this,'fn3')"><div class="fn" id="fn3"></div></div>
+    </div>
+    <a class="wa-btn" href="mailto:fitmagrasystems@gmail.com?subject=Chequeo%20Juan%20Zaraza%20%C2%B7%20Mes%2005&body=Hola%20Mauricio%2C%20adjunto%20registro%20de%20cierre%20Mes%2005.%0APeso%3A%20____%20kg%0A%0A📸%20Fotos%20adjuntas." style="font-size:11px">📧 Abrir correo pre-llenado</a>
+  </div>
+
+  <div class="c">
+    <div class="eye" style="margin-bottom:10px">Checklist de cierre</div>
+    <label class="check-r"><input type="checkbox" style="accent-color:var(--lime)"> Registré mi peso y lo envié a Mauricio</label>
+    <label class="check-r"><input type="checkbox" style="accent-color:var(--lime)"> Completé mínimo 12 de los 16 días de entrenamiento</label>
+    <label class="check-r"><input type="checkbox" style="accent-color:var(--lime)"> Alcancé 8–10km de natación por semana</label>
+    <label class="check-r"><input type="checkbox" style="accent-color:var(--lime)"> Registré macros ≥75% de los días</label>
+    <label class="check-r"><input type="checkbox" style="accent-color:var(--lime)"> Completé el detox hepático de 7 días</label>
+    <label class="check-r"><input type="checkbox" style="accent-color:var(--lime)"> Tomé Zarzaparrilla + Milk Thistle todo el mes</label>
+    <label class="check-r"><input type="checkbox" style="accent-color:var(--lime)"> Usé el protocolo de suplementos con timing correcto</label>
+  </div>
+</div>
+
+<footer style="position:relative;z-index:1">
+  FitMagra Systems © 2026 · Plan personalizado · IA<br>
+  <strong>fitmagrasystems@gmail.com</strong> · +57 316-575-4416<br>
+  <div class="f-quote">"Transforma tu mente, cambia tu destino."<br><span style="font-size:9px;color:var(--muted);font-style:normal;font-family:var(--sans)">— Mauricio Sánchez · FitMagra Systems</span></div>
+</footer>
+
+<script>
+// ── TABS ──
+function T(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  document.querySelector('[data-t="'+id+'"]').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='resumen')setTimeout(initResumen,100);
+}
+function D(btn,id){
+  btn.closest('.panel').querySelectorAll('.ipanel').forEach(p=>p.classList.remove('active'));
+  btn.closest('.panel').querySelectorAll('.ibtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function N(btn,id){D(btn,id);}
+
+// ── SWIM CHART ──
+const swimData={
+  months:['Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago🌊'],
+  realPace:[3.08,3.0,1.85,2.85,2.54,2.08,2.04,1.97,null,null,null],
+  projPace:[null,null,null,null,null,null,null,1.97,1.93,1.89,1.85],
+  realDist:[1.3,1.0,1.6,2.5,3.6,4.0,4.3,2.5,null,null,null],
+  projDist:[null,null,null,null,null,null,null,2.5,5.0,5.0,5.0],
+  realVol:[1.3,1.0,2.6,6.5,14.6,16.4,22.7,4.1,null,null,null],
+  projVol:[null,null,null,null,null,null,null,4.1,10,10,10],
+  sessions:[1,1,2,4,6,6,8,2,null,null,null],
+};
+let currentSwim='pace';
+
+function showSwim(type,e){
+  currentSwim=type;
+  document.querySelectorAll('.sw-tab').forEach(t=>t.classList.remove('active'));
+  if(e&&e.target)e.target.classList.add('active');
+  drawSwimChart();
+}
+
+function drawSwimChart(){
+  const canvas=document.getElementById('swimChart');if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth;const H=canvas.offsetHeight||200;
+  canvas.width=W*window.devicePixelRatio;canvas.height=H*window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio,window.devicePixelRatio);
+  ctx.clearRect(0,0,W,H);
+
+  const pad={l:38,r:12,t:14,b:28};
+  const cW=W-pad.l-pad.r,cH=H-pad.t-pad.b;
+  const months=swimData.months;const n=months.length;
+
+  let realArr,projArr,label,minV,maxV;
+  if(currentSwim==='pace'){
+    realArr=swimData.realPace;projArr=swimData.projPace;label='min/100m';
+    const all=[...realArr,...projArr].filter(x=>x!=null);
+    minV=Math.min(...all)-.2;maxV=Math.max(...all)+.2;
+  }else if(currentSwim==='dist'){
+    realArr=swimData.realDist;projArr=swimData.projDist;label='km';
+    const all=[...realArr,...projArr].filter(x=>x!=null);
+    minV=0;maxV=Math.max(...all)+.5;
+  }else{
+    realArr=swimData.realVol;projArr=swimData.projVol;label='km/mes';
+    const all=[...realArr,...projArr].filter(x=>x!=null);
+    minV=0;maxV=Math.max(...all)+2;
+  }
+
+  const xOf=i=>pad.l+i*(cW/(n-1));
+  const yOf=v=>pad.t+cH-(v-minV)/(maxV-minV)*cH;
+
+  // ── EJE Y acotado (valores numéricos visibles) ──
+  const yTicks=5;
+  ctx.fillStyle='rgba(107,125,107,.8)';ctx.font='8px DM Sans,sans-serif';ctx.textAlign='right';
+  for(let i=0;i<=yTicks;i++){
+    const val=minV+(maxV-minV)*(i/yTicks);
+    const y=pad.t+cH*(1-i/yTicks);
+    // Línea horizontal guía
+    ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cW,y);ctx.stroke();
+    // Label con unidad
+    let lbl=currentSwim==='pace'?val.toFixed(1):val.toFixed(currentSwim==='vol'?0:1);
+    ctx.fillText(lbl,pad.l-4,y+3);
+  }
+
+  // Unidad label eje Y
+  ctx.save();ctx.translate(10,H/2);ctx.rotate(-Math.PI/2);
+  ctx.textAlign='center';ctx.font='7px DM Sans,sans-serif';
+  ctx.fillStyle='rgba(107,125,107,.6)';
+  ctx.fillText(label,0,0);ctx.restore();
+
+  // OceanMan marker
+  const aoIdx=10;
+  ctx.fillStyle='rgba(255,80,80,.08)';
+  ctx.fillRect(xOf(aoIdx)-8,pad.t,18,cH);
+  ctx.fillStyle='rgba(255,80,80,.6)';ctx.font='bold 9px DM Sans';ctx.textAlign='center';
+  ctx.fillText('🌊',xOf(aoIdx),pad.t+8);
+
+  // ── EJE X (meses) ──
+  ctx.fillStyle='rgba(107,125,107,.7)';ctx.font='8px DM Sans,sans-serif';ctx.textAlign='center';
+  months.forEach((m,i)=>ctx.fillText(m,xOf(i),H-6));
+
+  // Línea vertical OceanMan
+  ctx.strokeStyle='rgba(255,80,80,.35)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(xOf(aoIdx),pad.t);ctx.lineTo(xOf(aoIdx),pad.t+cH);ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Función para dibujar línea
+  function drawLine(arr,color,dashed){
+    const pts=arr.map((v,i)=>v!=null?{x:xOf(i),y:yOf(v)}:null).filter(p=>p);
+    if(pts.length<1)return;
+    ctx.beginPath();
+    if(dashed)ctx.setLineDash([5,4]);else ctx.setLineDash([]);
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin='round';ctx.lineCap='round';
+    pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();ctx.setLineDash([]);
+    // Puntos con valores
+    pts.forEach((p,pi)=>{
+      ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);
+      ctx.fillStyle=dashed?'rgba(126,217,87,.6)':color;ctx.fill();
+      // Valor encima del punto
+      const val=arr[arr.findIndex((v,i)=>v!=null&&Math.abs(xOf(i)-p.x)<2)];
+      if(val!=null){
+        ctx.fillStyle=dashed?'rgba(126,217,87,.5)':color;
+        ctx.font='7px DM Sans';ctx.textAlign='center';
+        const lbl=currentSwim==='pace'?val.toFixed(2):val.toFixed(1);
+        ctx.fillText(lbl,p.x,p.y-6);
+      }
+    });
+  }
+
+  drawLine(realArr,'#7ed957',false);
+  drawLine(projArr,'rgba(126,217,87,.5)',true);
+}
+
+// ── COUNTDOWN ──
+function buildCountdown(){
+  const target=new Date('2026-08-22T06:00:00');
+  const el=document.getElementById('countdown');if(!el)return;
+  function upd(){
+    const now=new Date();const diff=target-now;
+    if(diff<0){el.innerHTML='<div style="color:var(--lime);font-size:14px;font-weight:700">¡Es hoy! 🌊</div>';return;}
+    const d=Math.floor(diff/86400000);
+    const h=Math.floor((diff%86400000)/3600000);
+    const m=Math.floor((diff%3600000)/60000);
+    const s=Math.floor((diff%60000)/1000);
+    el.innerHTML=`<div class="cd-unit"><div class="cd-n">${d}</div><div class="cd-l">Días</div></div><div class="cd-unit"><div class="cd-n">${h}</div><div class="cd-l">Horas</div></div><div class="cd-unit"><div class="cd-n">${m}</div><div class="cd-l">Min</div></div><div class="cd-unit"><div class="cd-n">${s}</div><div class="cd-l">Seg</div></div>`;
+  }
+  upd();setInterval(upd,1000);
+}
+
+// ── TMB ANIMATION ──
+function animateTMB(){
+  const tmb=1663,getd=2162;
+  let t=0,g=0;
+  const iv=setInterval(()=>{
+    t=Math.min(t+26,tmb);g=Math.min(g+33,getd);
+    const te=document.getElementById('tmbAnim'),ge=document.getElementById('getdAnim');
+    if(te)te.textContent=t.toLocaleString();
+    if(ge)ge.textContent=g.toLocaleString();
+    if(t>=tmb&&g>=getd)clearInterval(iv);
+  },30);
+}
+
+// ── PROGRESS BARS ──
+function animatePBs(){
+  setTimeout(()=>{
+    const p1=document.getElementById('pb1'),p2=document.getElementById('pb2');
+    // 23% = (68.1-66)/(75-66) = 2.1/9 = 23.3%
+    if(p1){p1.style.transition='width 1.5s cubic-bezier(.4,0,.2,1)';p1.style.width='23%';}
+    if(p2){p2.style.transition='width 1.2s cubic-bezier(.4,0,.2,1)';p2.style.width='4%';}
+  },300);
+}
+
+// ── RACE BAR ──
+function animateRace(){
+  const bar=document.getElementById('raceBar');if(!bar)return;
+  bar.style.width='0';bar.style.transition='none';
+  setTimeout(()=>{
+    bar.style.transition='width 2.8s cubic-bezier(.4,0,.2,1)';
+    // M4 = 68.1 → (68.1-66)/9 = 23.3%
+    bar.style.width='23%';
+  },300);
+}
+
+// ── WEIGHT CHART ANIMATION ──
+function animateWeightChart(){
+  const line=document.getElementById('realLine');
+  const projLine=document.getElementById('projLine');
+  if(!line)return;
+  line.style.strokeDashoffset='260';
+  setTimeout(()=>{
+    line.style.transition='stroke-dashoffset 3s cubic-bezier(.5,0,.3,1)';
+    line.style.strokeDashoffset='0';
+  },500);
+  // Puntos
+  const pts=[{id:'p0',r:5,d:500},{id:'p1',r:5,d:1000},{id:'p2',r:5,d:1700},{id:'p3',r:5,d:2400},{id:'p4',r:7,d:3000}];
+  pts.forEach(({id,r,d})=>setTimeout(()=>{const p=document.getElementById(id);if(p){p.style.transition='r .25s ease';p.setAttribute('r',r);}},d));
+  // Labels y proyección al final
+  setTimeout(()=>{
+    if(projLine){projLine.style.transition='opacity .5s ease';projLine.style.opacity='1';}
+    ['p5','p6'].forEach(pid=>{const p=document.getElementById(pid);if(p)p.setAttribute('r','4');});
+    ['l0w','l0m','l1w','l1m','l2w','l2m','l3w','l3m','l4w','l4m','l5w','l5m','l6w','l6m'].forEach((lid,i)=>{
+      setTimeout(()=>{const el=document.getElementById(lid);if(el){el.style.transition='opacity .3s ease';el.style.opacity='1';}},i*50);
+    });
+    const svg=document.getElementById('weightChart');
+    if(svg){svg.style.transition='transform .5s ease';svg.style.transform='scale(1.03)';setTimeout(()=>{svg.style.transform='scale(1)';},500);}
+  },3600);
+}
+
+// ── CALENDAR BUILDER ──
+function buildCalendar(){
+  const grid=document.getElementById('calGrid');if(!grid)return;
+  // Mayo 2026 empieza en viernes (día 5 de la semana, 0=Dom)
+  const days=['D','L','M','X','J','V','S'];
+  days.forEach(d=>{const h=document.createElement('div');h.className='cal-day-head';h.textContent=d;grid.appendChild(h);});
+
+  // Mayo 2026: empieza viernes (offset 5), 31 días
+  const offset=5;
+  for(let i=0;i<offset;i++){const e=document.createElement('div');e.className='cal-day empty';grid.appendChild(e);}
+
+  // Datos del mes
+  const dayData={
+    // GYM días (estimados según esquema 3 gym/sem)
+    12:{tipo:'presencial',lbl:'PM🤝 Gym'},
+    13:{tipo:'presencial',lbl:'PM🤝 Gym'},
+    15:{tipo:'gym',lbl:'Gym'},
+    18:{tipo:'nat',lbl:'🏊 Nat'},
+    19:{tipo:'nat',lbl:'🏊 Nat'},
+    20:{tipo:'presencial',lbl:'PM🤝 Gym'},
+    21:{tipo:'presencial',lbl:'PM🤝 Gym'},
+    22:{tipo:'gym',lbl:'Gym'},
+    25:{tipo:'nat',lbl:'🏊 Nat'},
+    26:{tipo:'presencial',lbl:'AM🤝 Gym'},
+    27:{tipo:'presencial',lbl:'AM🤝 Gym'},
+    28:{tipo:'presencial',lbl:'AM🤝 Gym'},
+    29:{tipo:'nat',lbl:'🏊 Nat'},
+  };
+
+  for(let d=1;d<=31;d++){
+    const div=document.createElement('div');
+    div.className='cal-day';
+    const dd=dayData[d];
+    if(dd){
+      if(dd.tipo==='gym')div.classList.add('gym-day');
+      else if(dd.tipo==='nat')div.classList.add('nat-day');
+      else if(dd.tipo==='presencial')div.classList.add('presencial');
+      else div.classList.add('rest-day');
+      div.innerHTML=`<div class="cal-num">${d}</div><div class="cal-label">${dd.lbl}</div>`;
+    }else{
+      div.classList.add('rest-day');
+      div.innerHTML=`<div class="cal-num">${d}</div><div class="cal-label" style="color:var(--muted2);font-size:7px">REST</div>`;
+    }
+    grid.appendChild(div);
+  }
+}
+
+// ── WATER TRACKER ──
+let wF=0;
+function buildWater(){
+  const w=document.getElementById('wt');if(!w)return;w.innerHTML='';
+  for(let i=0;i<11;i++){
+    const g=document.createElement('div');g.className='wg';
+    g.innerHTML='<div class="wgf"></div>';
+    g.onclick=()=>{
+      if(g.classList.contains('on')){g.classList.remove('on');wF=Math.max(0,wF-1);}
+      else{g.classList.add('on');wF=Math.min(11,wF+1);}
+      document.getElementById('wc').textContent=wF+' / 11';
+    };
+    w.appendChild(g);
+  }
+}
+
+// ── MACRO TRACKER ──
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbwi-Lmc0WVnN5VI1u1dVTYIQfQnglOrWwS8qwp4P3rDZaqy-mYPNOv1msvGYOEOIA/exec';
+let macroLog=JSON.parse(localStorage.getItem('fitmagra_macros_m05')||'[]');
+
+function addMacroDay(){
+  const date=document.getElementById('regDate').value;
+  const tipo=document.getElementById('regTipo').value;
+  const kcal=parseInt(document.getElementById('regKcal').value)||0;
+  const prot=parseInt(document.getElementById('regProt').value)||0;
+  const carb=parseInt(document.getElementById('regCarb').value)||0;
+  const grasa=parseInt(document.getElementById('regGrasa').value)||0;
+  const nat=parseFloat(document.getElementById('regNat').value)||0;
+  if(!date||!kcal){alert('Ingresa al menos la fecha y las calorías');return;}
+
+  const entry={date,tipo,kcal,prot,carb,grasa,nat};
+
+  // Guardar localmente
+  macroLog.push(entry);
+  macroLog.sort((a,b)=>a.date.localeCompare(b.date));
+  try{localStorage.setItem('fitmagra_macros_m05',JSON.stringify(macroLog));}catch(e){}
+  renderMacros();
+
+  // Enviar a Google Sheets
+  const btn=document.querySelector('.add-day-btn');
+  if(btn){btn.textContent='Guardando...';btn.disabled=true;}
+  fetch(SHEETS_URL,{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      fecha:date, cliente:'Juan Zaraza', mes:5, tipo,
+      kcal, prot, carb, grasa, nat, notas:''
+    })
+  }).then(()=>{
+    if(btn){btn.textContent='✅ Guardado';setTimeout(()=>{btn.textContent='+ Registrar este día';btn.disabled=false;},2000);}
+  }).catch(()=>{
+    if(btn){btn.textContent='⚠️ Sin internet — guardado local';setTimeout(()=>{btn.textContent='+ Registrar este día';btn.disabled=false;},2500);}
+  });
+
+  ['regDate','regKcal','regProt','regCarb','regGrasa','regNat'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.value='';
+  });
+}
+
+function clearMacros(){
+  if(confirm('¿Borrar todos los registros de macros?')){
+    macroLog=[];
+    try{localStorage.removeItem('fitmagra_macros_m05');}catch(e){}
+    renderMacros();
+  }
+}
+
+function renderMacros(){
+  const cont=document.getElementById('macroDays');if(!cont)return;
+  cont.innerHTML='';
+  if(macroLog.length===0){
+    cont.innerHTML='<div style="text-align:center;font-size:11px;color:var(--muted);padding:20px">No hay registros aún. Agrega tu primer día arriba.</div>';
+  }else{
+    macroLog.slice().reverse().forEach((d,i)=>{
+      const prot_ok=d.prot>=136&&d.prot<=150;
+      const carb_ok=d.carb>=300&&d.carb<=380;
+      const div=document.createElement('div');
+      div.className='macro-day';
+      div.innerHTML=`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div class="macro-date">${d.date} · <span class="tipo-tag tipo-${d.tipo.toLowerCase()}">${d.tipo}</span>${d.nat>0?` · 🏊 ${d.nat}km`:''}</div>
+          <button onclick="deleteMacro(${macroLog.length-1-i})" style="background:transparent;border:none;color:rgba(255,80,80,.5);cursor:pointer;font-size:16px">×</button>
+        </div>
+        <div class="macro-summary">
+          <div class="macro-bar-row">
+            <div class="macro-bar-lbl" style="font-size:8px;color:var(--muted)">Kcal</div>
+            <div class="macro-bar-track"><div class="macro-bar-fill" style="width:${Math.min(d.kcal/3500*100,100)}%;background:var(--lime)"></div></div>
+            <div class="macro-bar-val" style="color:var(--lime);font-size:10px">${d.kcal}</div>
+          </div>
+          <div class="macro-bar-row">
+            <div class="macro-bar-lbl" style="font-size:8px;color:var(--muted)">Prot</div>
+            <div class="macro-bar-track"><div class="macro-bar-fill" style="width:${Math.min(d.prot/200*100,100)}%;background:${prot_ok?'var(--lime)':'var(--orange)'}"></div></div>
+            <div class="macro-bar-val" style="color:${prot_ok?'var(--lime)':'var(--orange)'};font-size:10px">${d.prot}g</div>
+          </div>
+          <div class="macro-bar-row">
+            <div class="macro-bar-lbl" style="font-size:8px;color:var(--muted)">Carb</div>
+            <div class="macro-bar-track"><div class="macro-bar-fill" style="width:${Math.min(d.carb/500*100,100)}%;background:${carb_ok?'var(--lime)':'var(--orange)'}"></div></div>
+            <div class="macro-bar-val" style="color:${carb_ok?'var(--lime)':'var(--orange)'};font-size:10px">${d.carb}g</div>
+          </div>
+          <div class="macro-bar-row">
+            <div class="macro-bar-lbl" style="font-size:8px;color:var(--muted)">Gras</div>
+            <div class="macro-bar-track"><div class="macro-bar-fill" style="width:${Math.min(d.grasa/150*100,100)}%;background:var(--limd)"></div></div>
+            <div class="macro-bar-val" style="color:var(--limd);font-size:10px">${d.grasa}g</div>
+          </div>
+        </div>
+      `;
+      cont.appendChild(div);
+    });
+  }
+  // Stats
+  if(macroLog.length>0){
+    const avgK=Math.round(macroLog.reduce((a,d)=>a+d.kcal,0)/macroLog.length);
+    const avgP=Math.round(macroLog.reduce((a,d)=>a+d.prot,0)/macroLog.length);
+    const adher=Math.round(macroLog.length/30*100);
+    const dias=macroLog.length;
+    ['avgKcal','avgProt','diasReg','adher'].forEach((id,i)=>{
+      const el=document.getElementById(id);
+      if(el)el.textContent=[avgK,avgP,dias,adher+'%'][i];
+    });
+  }
+}
+
+function deleteMacro(idx){
+  macroLog.splice(idx,1);
+  try{localStorage.setItem('fitmagra_macros_m05',JSON.stringify(macroLog));}catch(e){}
+  renderMacros();
+}
+
+// ── SESSIONS ──
+function toggleSess(i){
+  const el=document.getElementById('sess'+i);
+  const done=el.dataset.done==='1';
+  el.dataset.done=done?'0':'1';
+  el.style.background=done?'var(--card2)':'var(--lglow)';
+  el.style.borderColor=done?'var(--borderl)':'var(--border)';
+  el.querySelector('.sess-n').style.color=done?'var(--muted)':'var(--lime)';
+}
+
+// ── WEIGHT SUBMIT ──
+function sendW(){
+  const v=parseFloat(document.getElementById('wIn').value);
+  if(!v||v<60||v>90){alert('Ingresa un peso válido (60–90 kg)');return;}
+  const gain=(v-66.0).toFixed(1);
+  const mGain=(v-68.1).toFixed(1);
+  document.getElementById('wForm').style.display='none';
+  const cel=document.getElementById('cele');cel.style.display='block';
+  document.getElementById('cGain').textContent='+'+gain+' kg';
+  document.getElementById('cTxt').innerHTML='Mes 05: <strong style="color:var(--lime)">'+(mGain>0?'+':'')+mGain+' kg</strong><br>Total acumulado: <strong style="color:var(--lime)">+'+gain+' kg</strong><br><br><span style="color:var(--muted)">Mauricio prepara tu Mes 06 📸</span>';
+  const msg=encodeURIComponent('Hola Mauricio 💪 Cierre Mes 05 — Dr. Juan Zaraza\n\nPeso de cierre: '+v+' kg\nGanancia total: +'+(v-66.0).toFixed(1)+' kg desde el inicio del proceso');
+  window.open('https://wa.me/573165754416?text='+msg,'_blank');
+}
+function sendToWA(){
+  const v=parseFloat(document.getElementById('wIn').value);
+  if(!v||v<60||v>90){alert('Ingresa primero tu peso');return;}
+  const msg=encodeURIComponent('Hola Mauricio 💪 Cierre Mes 05 — Dr. Juan Zaraza\n\nPeso de cierre: '+v+' kg\nGanancia total: +'+(v-66.0).toFixed(1)+' kg desde el inicio del proceso');
+  window.open('https://wa.me/573165754416?text='+msg,'_blank');
+}
+function sf(input,nameId){if(input.files&&input.files[0]){const n=document.getElementById(nameId);n.textContent='✓ '+input.files[0].name;n.style.display='block';}}
+
+// ── INIT RESUMEN ──
+function initResumen(){
+  animatePBs();animateRace();animateWeightChart();animateTMB();
+  buildCountdown();buildWater();buildCalendar();
+  setTimeout(drawSwimChart,200);
+}
+
+// ── INIT ──
+window.addEventListener('load',()=>{
+  initResumen();
+  renderMacros();
+  window.addEventListener('resize',()=>{if(currentSwim)drawSwimChart();});
+  // Set today's date in macro form
+  const today=new Date().toISOString().split('T')[0];
+  const dateInput=document.getElementById('regDate');
+  if(dateInput)dateInput.value=today;
+});
+</script>
+</body>
+</html>
